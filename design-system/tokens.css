@@ -22,8 +22,10 @@
   --c-ink:          #17191E;   /* headings, primary buttons (17.6:1) */
 
   /* ---------- Colour: Life Sciences accents (≈ 8%) ---------- */
-  --c-blue:         #04A6E1;   /* LS Blue — fills, icon chips, line art, active bars. Never small text on white */
-  --c-blue-deep:    #0077A8;   /* text links, focus ring, hover (5.0:1) */
+  --c-blue:         #04A6E1;   /* LS Blue — primary button fill (ink text, white arrow box), icon tiles, line art, active bars. Never small text on white */
+  --c-blue-hover:   #0396CB;   /* primary button hover */
+  --c-blue-press:   #038EC0;   /* primary button pressed */
+  --c-blue-deep:    #0077A8;   /* text links, focus ring, info (5.0:1) */
   --c-blue-tint:    #E6F6FC;   /* info background */
   --c-green:        #7FBC03;   /* LS Green — success, completed steps, sustainability, 2nd data series */
   --c-green-deep:   #4E7A00;   /* green text (5.1:1) */

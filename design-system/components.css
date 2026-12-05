@@ -43,7 +43,7 @@ a{color:inherit}
 .link-arrow:hover svg{transform:translateX(4px)}
 
 /* ---------- Button (square, label + icon chip) ---------- */
-.btn{--h:44px;--chip:var(--c-blue);--chip-fg:var(--c-ink);--bg:var(--c-ink);--fg:var(--c-white);--bd:var(--c-ink);
+.btn{--h:44px;--chip:var(--c-white);--chip-fg:var(--c-ink);--bg:var(--c-blue);--fg:var(--c-ink);--bd:var(--c-blue);
   position:relative;display:inline-flex;align-items:stretch;height:var(--h);padding:4px;gap:0;border:1px solid var(--bd);border-radius:0;background:var(--bg);color:var(--fg);
   font:600 var(--fs-small)/1 var(--font-sans);letter-spacing:.005em;text-decoration:none;cursor:pointer;transition:background-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease)}
 .btn__label{display:flex;align-items:center;padding:0 16px 0 12px;white-space:nowrap}
@@ -52,7 +52,8 @@ a{color:inherit}
 .btn__icon svg+svg{transform:translateX(-200%)}
 .btn:hover .btn__icon svg:first-child{transform:translateX(200%)}
 .btn:hover .btn__icon svg+svg{transform:translateX(0)}
-.btn--primary:hover{--bg:var(--c-blue-deep);--bd:var(--c-blue-deep)}
+.btn--primary:hover{--bg:var(--c-blue-hover);--bd:var(--c-blue-hover)}
+.btn--primary:active{--bg:var(--c-blue-press);--bd:var(--c-blue-press)}
 .btn--secondary{--bg:var(--c-white);--fg:var(--c-ink);--bd:var(--c-ink);--chip:var(--c-ink);--chip-fg:var(--c-white)}
 .btn--secondary:hover{--bg:var(--c-grey-50)}
 .btn--ghost{--bg:transparent;--fg:var(--c-ink);--bd:var(--c-line-strong);--chip:var(--c-grey-100);--chip-fg:var(--c-ink)}
