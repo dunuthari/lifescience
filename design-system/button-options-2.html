@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrow box colour options</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Arrow-box (chip) colour study: Life Sciences fills, with yellow, ink, white, green, blue and navy chips. */
+  .btn.is-hover .btn__icon svg:first-child{transform:translateX(200%)}
+  .btn.is-hover .btn__icon svg+svg{transform:translateX(0)}
+  .page{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,64px) max(5vw,16px)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 32px}
+  .filters button{height:40px;padding:0 16px;border:1px solid var(--c-line-strong);background:#fff;font:600 13px var(--font-sans);color:var(--c-ink);cursor:pointer}
+  .filters button[aria-pressed=true]{background:var(--c-ink);border-color:var(--c-ink);color:#fff}
+  .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .opt{border:var(--border);background:#fff;display:flex;flex-direction:column}
+  .opt[hidden]{display:none}
+  .opt__head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-bottom:var(--border)}
+  .opt__head h2{margin:0;font-size:17px;font-weight:600;color:var(--c-ink);display:flex;gap:12px;align-items:baseline}
+  .opt__head h2 span{font-size:24px;font-weight:600;letter-spacing:-.02em}
+  .badge{font:500 10px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;white-space:nowrap}
+  .badge--pick{background:var(--c-ink);color:#fff}
+  .badge--group{background:var(--c-yellow);color:var(--c-ink)}
+  .opt__hero{position:relative;padding:28px 22px 24px;border-bottom:var(--border)}
+  .opt__hero .bar{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c-yellow)}
+  .opt__hero h3{font-size:26px;line-height:1.08;letter-spacing:-.03em;font-weight:500;color:var(--c-ink);margin:10px 0 18px;max-width:18ch}
+  .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .opt__states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:var(--border)}
+  .opt__states>div{padding:16px;border-right:var(--border);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+  .opt__states>div:last-child{border-right:0}
+  .opt__notes{padding:14px 22px;font-size:13px;color:var(--c-ink);display:grid;gap:6px;margin-top:auto;background:var(--c-grey-25)}
+  .sw{display:inline-flex;align-items:center;gap:6px;font:12px var(--font-mono);color:var(--c-ink)}
+  .sw i{width:14px;height:14px;display:inline-block;border:1px solid rgba(0,0,0,.1)}
+  .pass{color:var(--c-green-deep);font-weight:600}
+  .warn{color:var(--c-warning-text);font-weight:600}
+  @media(max-width:900px){.opts{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:520px){.opt__states{grid-template-columns:minmax(0,1fr)}.opt__states>div{border-right:0;border-bottom:var(--border)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M1.5 8h12M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+</defs></svg>
+
+<div class="page">
+  <div class="eyebrow">Design system · Primary button · Round 2</div>
+  <h1 class="t-h2" style="margin-top:12px">Arrow box colour options</h1>
+  <p class="t-small" style="margin-top:8px;max-width:66ch">The fill is always LS Blue or LS Green. Only the arrow box changes. Yellow options carry the LAUGFS Holdings signature into every main action. Hover over any button to see the arrow move.</p>
+  <div class="filters" role="group" aria-label="Filter options">
+    <button aria-pressed="true" data-f="all">All 8</button>
+    <button aria-pressed="false" data-f="yellow">Yellow arrow box</button>
+    <button aria-pressed="false" data-f="blue">Blue fill</button>
+    <button aria-pressed="false" data-f="green">Green fill</button>
+  </div>
+  <div class="opts" id="opts"></div>
+</div>
+
+<script>
+{
+  const opts = [
+    {k:'1', name:'Blue + yellow box', fill:'#04A6E1', hover:'#0396CB', fg:'#17191E', chip:'#FFB900', arrow:'#17191E', tags:['yellow','blue'], pick:true, group:true,
+     c:'Ink on blue 6.3:1 · ink arrow on yellow 10.2:1', why:'The Life Sciences fill with the LAUGFS yellow as the action point. Every main button signs off for the Group. Warm and confident.'},
+    {k:'2', name:'Green + yellow box', fill:'#7FBC03', hover:'#73A903', fg:'#17191E', chip:'#FFB900', arrow:'#17191E', tags:['yellow','green'], group:true,
+     c:'Ink on green 7.6:1 · ink arrow on yellow 10.2:1', why:'Very energetic. Green and yellow sit close in hue, so the arrow box separates less clearly than in option 1.'},
+    {k:'3', name:'Blue + navy box, yellow arrow', fill:'#04A6E1', hover:'#0396CB', fg:'#17191E', chip:'#1D2C59', arrow:'#FFB900', tags:['yellow','blue'], group:true,
+     c:'Ink on blue 6.3:1 · yellow arrow on navy 7.8:1', why:'Brings in both LAUGFS Holdings colours (navy and yellow) in a small, refined way. Feels premium and corporate.'},
+    {k:'4', name:'Blue + ink box', fill:'#04A6E1', hover:'#0396CB', fg:'#17191E', chip:'#17191E', arrow:'#FFFFFF', tags:['blue'],
+     c:'Ink on blue 6.3:1 · white arrow on ink 17.6:1', why:'Option A from round 1. Crisp and neutral. The arrow box matches the text colour.'},
+    {k:'5', name:'Blue + white box', fill:'#04A6E1', hover:'#0396CB', fg:'#17191E', chip:'#FFFFFF', arrow:'#17191E', tags:['blue'],
+     c:'Ink on blue 6.3:1 · ink arrow on white 17.6:1', why:'The lightest and airiest. The white box reads like a cut-out window. Very minimal.'},
+    {k:'6', name:'Blue + green box', fill:'#04A6E1', hover:'#0396CB', fg:'#17191E', chip:'#7FBC03', arrow:'#17191E', tags:['blue'],
+     c:'Ink on blue 6.3:1 · ink arrow on green 7.6:1', why:'Option D from round 1. Both logo colours together. The most Life Sciences-specific.'},
+    {k:'7', name:'Green + blue box', fill:'#7FBC03', hover:'#73A903', fg:'#17191E', chip:'#04A6E1', arrow:'#17191E', tags:['green'],
+     c:'Ink on green 7.6:1 · ink arrow on blue 6.3:1', why:'Option 6 reversed. Green leads, so it suits Sustainability or Careers pages.'},
+    {k:'8', name:'Green + ink box', fill:'#7FBC03', hover:'#73A903', fg:'#17191E', chip:'#17191E', arrow:'#FFFFFF', tags:['green'],
+     c:'Ink on green 7.6:1 · white arrow on ink 17.6:1', why:'Option B from round 1. Fresh, with a strong arrow box.'}
+  ];
+  const A = '<span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span>';
+  const st = o => `--bg:${o.fill};--bd:${o.fill};--fg:${o.fg};--chip:${o.chip};--chip-fg:${o.arrow}`;
+  const sth = o => `--bg:${o.hover};--bd:${o.hover};--fg:${o.fg};--chip:${o.chip};--chip-fg:${o.arrow}`;
+  const btn = (o, label, extra='', hov=false) => `<a class="btn ${extra}" href="#" style="${hov?sth(o):st(o)}" data-h="${sth(o)}" data-n="${st(o)}"><span class="btn__label">${label}</span>${A}</a>`;
+  const sec = l => `<a class="btn btn--secondary" href="#"><span class="btn__label">${l}</span>${A}</a>`;
+  const box = document.getElementById('opts');
+  box.innerHTML = opts.map(o => `
+    <section class="opt" data-tags="${o.tags.join(' ')}">
+      <div class="opt__head"><h2><span>${o.k}</span>${o.name}</h2><div class="row" style="gap:6px">${o.group?'<span class="badge badge--group">Group nod</span>':''}${o.pick?'<span class="badge badge--pick">Recommended</span>':''}</div></div>
+      <div class="opt__hero"><span class="bar"></span><span class="eyebrow">WHO-cGMP manufacturing</span><h3>Advancing healthcare through innovation.</h3>
+        <div class="row">${btn(o,'Explore our products')}${sec('Visit our facility')}</div></div>
+      <div class="opt__states">
+        <div><span class="t-label">Default</span>${btn(o,'Send enquiry','btn--sm')}</div>
+        <div><span class="t-label">Hover</span>${btn(o,'Send enquiry','btn--sm is-hover',true)}</div>
+        <div><span class="t-label">Header</span>${btn(o,'Contact','btn--sm')}</div>
+      </div>
+      <div class="opt__notes">
+        <div class="row" style="gap:14px"><span class="sw"><i style="background:${o.fill}"></i>${o.fill} fill</span><span class="sw"><i style="background:${o.chip}"></i>${o.chip} box</span><span class="sw"><i style="background:${o.arrow}"></i>${o.arrow} arrow</span></div>
+        <div><span class="pass">✓ AA</span> · ${o.c}</div>
+        <div style="color:var(--c-text-2)">${o.why}</div>
+      </div>
+    </section>`).join('');
+  box.querySelectorAll('.btn[data-h]').forEach(b => {
+    if (b.classList.contains('is-hover')) return;
+    b.addEventListener('mouseenter', () => b.setAttribute('style', b.dataset.h));
+    b.addEventListener('mouseleave', () => b.setAttribute('style', b.dataset.n));
+  });
+  const fb = document.querySelectorAll('.filters button');
+  fb.forEach(f => f.addEventListener('click', () => {
+    fb.forEach(x => x.setAttribute('aria-pressed', x === f));
+    box.querySelectorAll('.opt').forEach(s => s.hidden = f.dataset.f !== 'all' && !s.dataset.tags.split(' ').includes(f.dataset.f));
+  }));
+  document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+}
+</script>
+</body>
+</html>
