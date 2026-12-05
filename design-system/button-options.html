@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button colour options</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Four primary-button fill options using Life Sciences colours. Each keeps the square, label + chip anatomy. */
+  .optA{--bg:#04A6E1;--fg:#17191E;--bd:#04A6E1;--chip:#17191E;--chip-fg:#fff}
+  .optA:hover,.optA.is-hover{--bg:#0396CB;--bd:#0396CB}
+  .optB{--bg:#7FBC03;--fg:#17191E;--bd:#7FBC03;--chip:#17191E;--chip-fg:#fff}
+  .optB:hover,.optB.is-hover{--bg:#73A903;--bd:#73A903}
+  .optC{--bg:#0077A8;--fg:#fff;--bd:#0077A8;--chip:#7FBC03;--chip-fg:#17191E}
+  .optC:hover,.optC.is-hover{--bg:#006591;--bd:#006591}
+  .optD{--bg:#04A6E1;--fg:#17191E;--bd:#04A6E1;--chip:#7FBC03;--chip-fg:#17191E}
+  .optD:hover,.optD.is-hover{--bg:#0396CB;--bd:#0396CB}
+  .btn.is-hover .btn__icon svg:first-child{transform:translateX(200%)}
+  .btn.is-hover .btn__icon svg+svg{transform:translateX(0)}
+
+  .page{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,64px) max(5vw,16px)}
+  .intro{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+  .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .opt{border:var(--border);background:#fff;display:flex;flex-direction:column}
+  .opt__head{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:var(--border)}
+  .opt__letter{font-size:28px;font-weight:600;color:var(--c-ink);letter-spacing:-.02em}
+  .opt__hero{position:relative;padding:32px 24px 28px;border-bottom:var(--border)}
+  .opt__hero .bar{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c-yellow)}
+  .opt__hero h3{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:500;color:var(--c-ink);margin:12px 0 20px;max-width:16ch}
+  .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .opt__states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:var(--border)}
+  .opt__states>div{padding:18px 16px;border-right:var(--border);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+  .opt__states>div:last-child{border-right:0}
+  .opt__ctx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+  .opt__ctx>div{padding:18px 24px;display:flex;flex-direction:column;gap:10px}
+  .opt__ctx>div:first-child{border-right:var(--border)}
+  .mini-head{display:flex;justify-content:space-between;align-items:center;border:var(--border);padding:8px 10px}
+  .mini-head b{font-size:13px;color:var(--c-ink)}
+  .opt__notes{padding:16px 24px;border-top:var(--border);font-size:13px;color:var(--c-ink);display:grid;gap:6px;margin-top:auto;background:var(--c-grey-25)}
+  .pass{color:var(--c-green-deep);font-weight:600}
+  .rec{background:var(--c-ink);color:#fff;font:500 11px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px}
+  .sw{display:inline-flex;align-items:center;gap:6px;font:12px var(--font-mono);color:var(--c-ink)}
+  .sw i{width:14px;height:14px;display:inline-block;border:1px solid rgba(0,0,0,.08)}
+  @media(max-width:900px){.opts{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:520px){.opt__states,.opt__ctx{grid-template-columns:minmax(0,1fr)}.opt__states>div,.opt__ctx>div:first-child{border-right:0;border-bottom:var(--border)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M1.5 8h12M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+</defs></svg>
+
+<div class="page">
+  <div class="intro">
+    <div>
+      <div class="eyebrow">Design system · Primary button</div>
+      <h1 class="t-h2" style="margin-top:12px">Four button colour options</h1>
+      <p class="t-small" style="margin-top:8px;max-width:62ch">Each option keeps the square shape and the label-plus-arrow-block layout. Only the colours change. The secondary button (white with an ink border) stays the same in all four. Hover over any button to see it move.</p>
+    </div>
+  </div>
+
+  <div class="opts" id="opts"></div>
+</div>
+
+<script>
+{
+  const A = '<span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span>';
+  const b = (cls, label, extra='') => `<a class="btn ${cls} ${extra}" href="#"><span class="btn__label">${label}</span>${A}</a>`;
+  const sec = (label, extra='') => `<a class="btn btn--secondary ${extra}" href="#"><span class="btn__label">${label}</span>${A}</a>`;
+  const opts = [
+    {k:'A', cls:'optA', name:'LS Blue fill', sw:[['#04A6E1','Fill'],['#17191E','Text + chip']], note:'Ink text on blue · 6.3:1', rec:true,
+     why:'The clearest link to the Life Sciences mark. Bright and clinical, with high contrast and an easy hover.'},
+    {k:'B', cls:'optB', name:'LS Green fill', sw:[['#7FBC03','Fill'],['#17191E','Text + chip']], note:'Ink text on green · 7.6:1',
+     why:'Fresh and positive. Green reads as "go", but it also means "success" in forms, so the two can blur together.'},
+    {k:'C', cls:'optC', name:'Blue Deep fill + green chip', sw:[['#0077A8','Fill'],['#FFFFFF','Text'],['#7FBC03','Chip']], note:'White text on Blue Deep · 5.0:1',
+     why:'The most corporate and calm of the four. White text, with a green chip to bring in the second Life Sciences colour.'},
+    {k:'D', cls:'optD', name:'LS Blue fill + green chip', sw:[['#04A6E1','Fill'],['#7FBC03','Chip'],['#17191E','Text + arrow']], note:'Ink text on blue · 6.3:1 · ink arrow on green · 7.6:1',
+     why:'Uses both colours from the logo mark, side by side. The most expressive option and the most on-brand.'}
+  ];
+  document.getElementById('opts').innerHTML = opts.map(o => `
+    <section class="opt">
+      <div class="opt__head"><div style="display:flex;align-items:baseline;gap:14px"><span class="opt__letter">${o.k}</span><span class="t-h4">${o.name}</span></div>${o.rec?'<span class="rec">Recommended</span>':''}</div>
+      <div class="opt__hero"><span class="bar"></span><span class="eyebrow">WHO-cGMP manufacturing</span><h3>Advancing healthcare through innovation.</h3>
+        <div class="row">${b(o.cls,'Explore our products')}${sec('Visit our facility')}</div></div>
+      <div class="opt__states">
+        <div><span class="t-label">Default</span>${b(o.cls,'Send enquiry','btn--sm')}</div>
+        <div><span class="t-label">Hover</span>${b(o.cls,'Send enquiry','btn--sm is-hover')}</div>
+        <div><span class="t-label">Disabled</span><span class="btn btn--sm is-disabled"><span class="btn__label">Send enquiry</span>${A}</span></div>
+      </div>
+      <div class="opt__ctx">
+        <div><span class="t-label">In the header</span><div class="mini-head"><b>LAUGFS Life Sciences</b>${b(o.cls,'Contact','btn--sm')}</div></div>
+        <div><span class="t-label">Form submit</span>${b(o.cls,'Send report','btn--block')}</div>
+      </div>
+      <div class="opt__notes">
+        <div class="row" style="gap:16px">${o.sw.map(s=>`<span class="sw"><i style="background:${s[0]}"></i>${s[0]} ${s[1]}</span>`).join('')}</div>
+        <div><span class="pass">✓ AA</span> · ${o.note}</div>
+        <div style="color:var(--c-text-2)">${o.why}</div>
+      </div>
+    </section>`).join('');
+  document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+}
+</script>
+</body>
+</html>
