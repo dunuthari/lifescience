@@ -46,6 +46,15 @@
   <symbol id="art-grid" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.25"><path d="M10 30h100M10 60h100M10 90h100M30 10v100M60 10v100M90 10v100"/><rect x="60" y="30" width="30" height="30"/><path d="M66 45l6 6 12-14"/></g></symbol>
   <symbol id="art-leaf" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.25"><path d="M16 104C16 52 48 16 104 16c0 56-36 88-88 88z"/><path d="M28 92C28 58 52 30 92 28c-2 40-28 64-64 64z"/><path d="M16 104 72 48"/></g></symbol>
   <symbol id="art-people" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="42" cy="38" r="14"/><circle cx="80" cy="44" r="11"/><path d="M14 100c2-22 14-34 28-34s26 12 28 34M60 100c2-18 10-28 20-28s18 10 20 28"/></g></symbol>
+  <symbol id="chev2" viewBox="0 0 12 12"><path d="M2.5 2.5 6 6l3.5-3.5M2.5 6.5 6 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="art-rings" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="38"/><circle cx="60" cy="60" r="26"/><circle cx="60" cy="60" r="14"/><circle cx="60" cy="60" r="4"/></g></symbol>
+  <symbol id="art-chevrons" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.25"><path d="M14 14l34 46-34 46M28 14l34 46-34 46M42 14l34 46-34 46M56 14l34 46-34 46M70 14l34 46-34 46"/><path d="M14 14v92M104 14v92" stroke-dasharray="2 6"/></g></symbol>
+  <symbol id="art-stack" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.25"><path d="M60 14l46 18-46 18-46-18z"/><path d="M14 46l46 18 46-18M14 60l46 18 46-18M14 74l46 18 46-18"/><path d="M14 32v42M106 32v42"/></g></symbol>
+  <symbol id="art-burst" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.25"><path d="M60 8v32M60 80v32M8 60h32M80 60h32M23 23l23 23M74 74l23 23M97 23 74 46M46 74 23 97M40 13l10 30M70 77l10 30M13 80l30-10M77 50l30-10M80 13 70 43M50 77l-10 30M107 80 77 70M43 50 13 40"/></g></symbol>
+  <symbol id="art-target" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.25"><rect x="12" y="12" width="96" height="96"/><circle cx="60" cy="60" r="40"/><circle cx="60" cy="60" r="28"/><circle cx="60" cy="60" r="16"/><path d="M12 30h10M98 30h10M12 90h10M98 90h10M30 12v10M90 12v10M30 98v10M90 98v10"/></g></symbol>
+  <symbol id="art-orbit" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.25"><ellipse cx="60" cy="60" rx="50" ry="20"/><ellipse cx="60" cy="60" rx="50" ry="20" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="50" ry="20" transform="rotate(120 60 60)"/><circle cx="60" cy="60" r="6"/></g></symbol>
+  <symbol id="art-infinity" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.25"><path d="M60 60c-10-14-20-22-32-22a22 22 0 0 0 0 44c12 0 22-8 32-22s20-22 32-22a22 22 0 0 1 0 44c-12 0-22-8-32-22z"/><path d="M60 60c-8-9-16-14-30-14a14 14 0 0 0 0 28c14 0 22-5 30-14s16-14 30-14a14 14 0 0 1 0 28c-14 0-22-5-30-14z"/></g></symbol>
+  <symbol id="art-coil" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.25"><ellipse cx="60" cy="24" rx="44" ry="10"/><ellipse cx="60" cy="42" rx="44" ry="10"/><ellipse cx="60" cy="60" rx="44" ry="10"/><ellipse cx="60" cy="78" rx="44" ry="10"/><ellipse cx="60" cy="96" rx="44" ry="10"/></g></symbol>
   </defs></svg>`;
 
   /* ---------- Navigation model ---------- */
@@ -80,58 +89,88 @@
     `<a class="btn ${cls}" href="${href}"><span class="btn__label">${label}</span><span class="btn__icon"><svg><use href="#${icon}"/></svg><svg><use href="#${icon}"/></svg></span></a>`;
   window.LS = { btn, esc };
 
-  const brand = `<a class="header__brand" href="index.html" aria-label="LAUGFS Life Sciences home"><svg width="28" height="36" aria-hidden="true"><use href="#mark"/></svg><span class="wordmark"><b>LAUGFS</b><span>Life Sciences</span></span></a>`;
+  const brand = `<a class="hd__brand" href="index.html" aria-label="LAUGFS Life Sciences home"><svg aria-hidden="true"><use href="#mark"/></svg><span class="wordmark"><b>LAUGFS</b><span>Life Sciences</span></span></a>`;
+  const noBand = (k) => document.body.hasAttribute('data-no-' + k);
 
   const header = `
   <a class="skip" href="#main">Skip to content</a>
-  <div class="review">Review build · content marked TBC awaits management confirmation · forms are not sent</div>
-  <div class="site-head">
-    <div class="util-bar"><span>A LAUGFS Holdings company · BOI EPZ, Koggala</span><nav aria-label="Safety and support"><a href="drug-safety.html">Report a Side Effect</a><a href="report-complaint.html">Report a Complaint</a><a href="downloads.html">Download Centre</a><a href="products.html#search">Search products</a></nav></div>
-    <header class="header">
-      ${brand}
-      <nav class="header__nav" aria-label="Main">${NAV.map((n, i) => `<div class="nav-item"><a href="${n.href}" ${n.href === here ? 'aria-current="page"' : ''} ${n.cols ? `data-mega="${i}" aria-expanded="false"` : ''}>${n.label}${n.cols ? '<svg class="chev" aria-hidden="true"><use href="#chev"/></svg>' : ''}</a></div>`).join('')}</nav>
-      <div class="header__cta">${btn('Contact', 'contact.html', 'btn--primary btn--sm')}</div>
-      <button class="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22"><use href="#i-menu"/></svg></button>
-      ${NAV.map((n, i) => n.cols ? `<div class="mega" data-panel="${i}"><div class="mega__in">
-        <div class="mega__intro"><span class="eyebrow">${n.label}</span><p class="t-small" style="color:var(--c-ink)">${n.intro}</p>${btn('Overview', n.href, 'btn--secondary btn--sm')}</div>
-        ${n.cols.map(([h, links]) => `<div class="mega__col"><h4>${h}</h4>${links.map(([l, u]) => `<a href="${u}">${l}<svg width="14" height="14"><use href="#arrow"/></svg></a>`).join('')}</div>`).join('')}
-      </div></div>` : '').join('')}
-    </header>
-  </div>
-  <div class="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu">
-    <div class="mobile-nav__top">${brand.replace('header__brand', 'header__brand" style="border:0;padding:0')}<button class="btn-icon" data-close aria-label="Close menu"><svg width="20" height="20"><use href="#i-x"/></svg></button></div>
+  <header class="hd">
+    ${brand}
+    <nav class="hd__nav" aria-label="Main">${NAV.map((n, i) => `<div class="nav-item"><a href="${n.href}" ${n.href === here ? 'aria-current="page"' : ''} ${n.cols ? `data-mega="${i}" aria-expanded="false"` : ''}>${n.label}${n.cols ? '<svg class="chev" aria-hidden="true"><use href="#chev2"/></svg>' : ''}</a></div>`).join('')}</nav>
+    <div class="hd__cta">${btn('Contact', 'contact.html', 'btn--primary btn--sm')}</div>
+    <button class="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22"><use href="#i-menu"/></svg></button>
+    ${NAV.map((n, i) => n.cols ? `<div class="mega" data-panel="${i}"><div class="mega__in">
+      <div class="mega__intro"><span class="eyebrow">${n.label}</span><p class="t-small" style="color:var(--c-ink)">${n.intro}</p>${btn('Overview', n.href, 'btn--secondary btn--sm')}</div>
+      ${n.cols.map(([h, links]) => `<div class="mega__col"><h4>${h}</h4>${links.map(([l, u]) => `<a href="${u}">${l}<svg width="14" height="14"><use href="#arrow"/></svg></a>`).join('')}</div>`).join('')}
+    </div></div>` : '').join('')}
+  </header>
+  <div class="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu" data-lenis-prevent>
+    <div class="mobile-nav__top">${brand.replace('hd__brand', 'hd__brand" style="border:0;padding:0')}<button class="btn-icon" data-close aria-label="Close menu"><svg width="20" height="20"><use href="#i-x"/></svg></button></div>
     ${NAV.map(n => n.cols ? `<details><summary>${n.label}<svg width="14" height="14"><use href="#chev"/></svg></summary><a href="${n.href}">Overview</a>${n.cols.flatMap(c => c[1]).map(([l, u]) => `<a href="${u}">${l}</a>`).join('')}</details>` : `<details><summary onclick="location.href='${n.href}'">${n.label}</summary></details>`).join('')}
-    <div class="m-links"><span class="t-label">Report &amp; support</span><a class="link" href="drug-safety.html">Report a side effect</a><a class="link" href="report-complaint.html">Report a product complaint</a><a class="link" href="downloads.html">Download centre</a>${btn('Contact us', 'contact.html', 'btn--primary btn--block')}</div>
+    <div class="m-links"><span class="t-label">Report &amp; support</span><a class="link" href="drug-safety.html">Report a side effect</a><a class="link" href="report-complaint.html">Report a product complaint</a><a class="link" href="downloads.html">Download centre</a>${btn('Contact us', 'contact.html', 'btn--primary btn--wide')}</div>
   </div>`;
 
-  const quick = `
-  <section class="quick" aria-label="Quick access">
-    <a href="drug-safety.html#report"><span class="quick__icon"><svg width="22" height="22"><use href="#i-alert"/></svg></span><span class="t-h4">Report a side effect</span></a>
-    <a href="report-complaint.html"><span class="quick__icon"><svg width="22" height="22"><use href="#i-box"/></svg></span><span class="t-h4">Report a product complaint</span></a>
-    <a href="healthcare-professionals.html#request"><span class="quick__icon"><svg width="22" height="22"><use href="#i-chat"/></svg></span><span class="t-h4">Medical information request</span></a>
-    <a href="downloads.html"><span class="quick__icon"><svg width="22" height="22"><use href="#i-doc"/></svg></span><span class="t-h4">Download centre</span></a>
+  /* closing sequence shared by every page (benchmark: certified → careers → contact → footer) */
+  const chips = ['WHO-cGMP', 'NMRA COMPLIANT', 'BRITISH PHARMACOPOEIA', 'ICH Q-GUIDELINES', 'ISO · TBC', 'NON-PVC · DEHP-FREE'];
+  const cert = `
+  <section class="ctr" aria-labelledby="cert-h">
+    <div class="wrap"><h2 class="h-l reveal" id="cert-h">Made to international standards</h2><p class="reveal">WHO Good Manufacturing Practice, NMRA requirements and British Pharmacopoeia specifications.</p></div>
+    <div class="mq" aria-hidden="true"><div class="mq__track">${[...chips, ...chips, ...chips, ...chips].map(c => `<span class="mq__chip">${c}</span>`).join('')}</div></div>
+  </section>`;
+  const careers = `
+  <section class="ctr grey" aria-labelledby="car-h">
+    <div class="wrap"><span class="eyebrow">Careers</span><h2 class="h-l" id="car-h">Build your career with us</h2><p>Join the team making Sri Lanka’s IV fluids in Koggala.</p>${btn('Available positions', 'careers.html#vacancies')}</div>
+  </section>`;
+  const contact = `
+  <section class="cb" id="enquiry" aria-labelledby="cb-h">
+    <div class="cb__panel"><span class="eyebrow">Contact us</span><h2 id="cb-h">Ready to talk supply? Talk to LAUGFS Life Sciences.</h2>
+      <div class="cb__mark" aria-hidden="true"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="176" fill="none" stroke="currentColor" stroke-width="26"/><svg x="64" y="30" width="272" height="340" viewBox="55 8 447 567"><path fill="currentColor" d="M290 55a42 42 0 0 1 84 0v161a42 42 0 0 0 42 42h39a41 41 0 0 1 0 82H330a40 40 0 0 1-40-40z"/><path fill="currentColor" transform="rotate(180 278.5 291.5)" d="M290 55a42 42 0 0 1 84 0v161a42 42 0 0 0 42 42h39a41 41 0 0 1 0 82H330a40 40 0 0 1-40-40z"/></svg></svg></div></div>
+    <div class="cb__form"><form data-demo novalidate aria-label="Supply enquiry">
+      <p class="lead">Hospitals, pharmacies, distributors and tenders. Get in touch and we’ll come back to you shortly.</p>
+      <div data-hide-on-ok style="display:grid;gap:14px">
+        <label class="fl"><input class="input" name="name" placeholder=" " required autocomplete="name" data-err="Enter your name."><span>Name</span></label>
+        <label class="fl"><input class="input" name="org" placeholder=" " autocomplete="organization"><span>Hospital or organisation</span></label>
+        <label class="fl"><input class="input" type="email" name="email" placeholder=" " required autocomplete="email" data-err="Enter an email address, e.g. name@hospital.lk"><span>Email address</span></label>
+        <label class="fl"><input class="input" type="tel" name="phone" placeholder=" " autocomplete="tel"><span>Phone number</span></label>
+        <label class="fl"><textarea class="textarea" name="msg" placeholder=" " required data-err="Tell us what you need."></textarea><span>Your message</span></label>
+        <button class="btn btn--primary btn--wide" type="submit"><span class="btn__label">Submit</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></button>
+      </div>
+      <div class="notice notice--success" data-ok hidden tabindex="-1"><div><b>Thank you. Your enquiry has been received.</b>Prototype only: nothing was sent.</div></div>
+    </form></div>
   </section>`;
 
+  const quick = `
+  <nav class="quick" aria-label="Quick access">
+    <a href="drug-safety.html#report"><span class="quick__icon"><svg width="24" height="24"><use href="#i-alert"/></svg></span><span class="t-h4">Report a side effect</span></a>
+    <a href="report-complaint.html"><span class="quick__icon"><svg width="24" height="24"><use href="#i-box"/></svg></span><span class="t-h4">Report a product complaint</span></a>
+    <a href="healthcare-professionals.html#request"><span class="quick__icon"><svg width="24" height="24"><use href="#i-chat"/></svg></span><span class="t-h4">Medical information request</span></a>
+    <a href="downloads.html"><span class="quick__icon"><svg width="24" height="24"><use href="#i-doc"/></svg></span><span class="t-h4">Download centre</span></a>
+  </nav>`;
+
+  const col = (t, links) => `<div class="ft__col"><span class="ft__tab">${t}</span><ul>${links.map(([l, u]) => `<li><a href="${u}">${l}</a></li>`).join('')}</ul></div>`;
   const footer = `
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer__cols">
-        <div><a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none"><svg width="28" height="36"><use href="#mark"/></svg><span class="wordmark"><b>LAUGFS</b><span>Life Sciences</span></span></a>
-          <p class="t-small" style="margin:18px 0;max-width:32ch">Advancing healthcare through innovation. Manufacturing facility: BOI Export Processing Zone, Koggala, Sri Lanka.<span class="tbc">Address TBC</span></p>
-          <span class="endorse">A LAUGFS Holdings company</span></div>
-        <div><h4>For patients</h4><ul><li><a href="drug-safety.html#report">ADR reporting</a></li><li><a href="products.html">Product information</a></li><li><a href="drug-safety.html#safety-info">Safety updates</a></li></ul></div>
-        <div><h4>For HCPs</h4><ul><li><a href="healthcare-professionals.html#medinfo">Medical information</a></li><li><a href="downloads.html#product">Product literature</a></li><li><a href="healthcare-professionals.html#resources">Scientific resources</a></li></ul></div>
-        <div><h4>For regulators</h4><ul><li><a href="quality.html#regulatory">Compliance</a></li><li><a href="quality.html#certs">Certifications</a></li><li><a href="downloads.html#regulatory">Regulatory documents</a></li></ul></div>
-        <div><h4>Corporate</h4><ul><li><a href="about.html">About us</a></li><li><a href="careers.html">Careers</a></li><li><a href="news.html">News</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-        <div><h4>Policies</h4><ul><li><a href="#">Privacy policy</a></li><li><a href="#">Cookie policy</a></li><li><a href="drug-safety.html">Pharmacovigilance policy</a></li><li><a href="report-complaint.html">Product complaint policy</a></li><li><a href="#">Terms &amp; conditions</a></li></ul></div>
+  <footer class="ft">
+    <div class="ft__in">
+      <div class="ft__brand"><a href="index.html"><svg width="24" height="31"><use href="#mark"/></svg><span class="wordmark"><b>LAUGFS</b><span>Life Sciences</span></span></a>
+        <span class="endorse">A LAUGFS Holdings company</span>
+        <span>© ${new Date().getFullYear()} LAUGFS Life Sciences (Pvt) Ltd. BOI EPZ, Koggala, Sri Lanka.</span>
+        <span>This website does not give medical advice. In an emergency, contact your doctor or nearest hospital.</span></div>
+      <div class="ft__legal"><a href="#">Privacy policy</a><a href="#">Cookie policy</a><a href="#">Terms &amp; conditions</a><a href="drug-safety.html">Pharmacovigilance policy</a></div>
+      <div class="ft__cols">
+        ${col('Company', [['About us', 'about.html'], ['Manufacturing', 'manufacturing.html'], ['Quality', 'quality.html'], ['Sustainability', 'sustainability.html'], ['News', 'news.html'], ['Careers', 'careers.html']])}
+        ${col('Products', [['All products', 'products.html'], ['Saline', 'products.html#cat=Saline'], ['Dextrose', 'products.html#cat=Dextrose'], ['Package inserts', 'downloads.html#product']])}
+        ${col('Professionals', [['Medical information', 'healthcare-professionals.html'], ['Scientific resources', 'healthcare-professionals.html#resources'], ['Regulatory documents', 'downloads.html#regulatory'], ['Certifications', 'quality.html#certs'], ['FAQs', 'healthcare-professionals.html#faq']])}
+        ${col('Safety', [['Report a side effect', 'drug-safety.html#report'], ['Report a complaint', 'report-complaint.html'], ['Safety updates', 'drug-safety.html#safety-info']])}
+        ${col('Connect', [['Contact', 'contact.html'], ['Supply enquiry', 'contact.html'], ['LinkedIn', '#']])}
       </div>
-      <div class="footer__base"><span>© ${new Date().getFullYear()} LAUGFS Life Sciences (Pvt) Ltd. All rights reserved.</span><span>This website does not give medical advice. In an emergency, contact your doctor or nearest hospital.</span></div>
     </div>
   </footer>
+  <span class="review-tag">Review build · TBC = awaiting confirmation · forms not sent</span>
   <nav class="report-bar" aria-label="Report a problem"><a href="drug-safety.html#report"><svg width="18" height="18"><use href="#i-alert"/></svg>Side effect</a><a href="report-complaint.html"><svg width="18" height="18"><use href="#i-box"/></svg>Complaint</a></nav>`;
 
   document.body.insertAdjacentHTML('afterbegin', sprite + header);
-  if (!document.body.hasAttribute('data-no-quick')) document.body.insertAdjacentHTML('beforeend', quick);
+  const main = $('#main');
+  main.insertAdjacentHTML('beforeend', (noBand('cert') ? '' : cert) + (noBand('careers') ? '' : careers) + (noBand('contact') ? '' : contact) + (noBand('quick') ? '' : quick));
   document.body.insertAdjacentHTML('beforeend', footer);
 
   /* ---------- Mega menu ---------- */
@@ -151,9 +190,43 @@
 
   /* ---------- Mobile menu ---------- */
   const mob = $('.mobile-nav'), burger = $('.burger');
-  const closeMobile = () => { mob.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
-  burger.addEventListener('click', () => { mob.classList.add('is-open'); burger.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; $('[data-close]', mob).focus(); });
+  const closeMobile = () => { mob.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; window.LS.lenis && window.LS.lenis.start(); };
+  burger.addEventListener('click', () => { window.LS.lenis && window.LS.lenis.stop(); mob.classList.add('is-open'); burger.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; $('[data-close]', mob).focus(); });
   $('[data-close]', mob).addEventListener('click', closeMobile);
+
+  /* ---------- Smooth scrolling (Lenis, self-hosted; respects prefers-reduced-motion by default) ---------- */
+  if (window.Lenis) {
+    const lenis = new window.Lenis({ autoRaf: true, lerp: 0.09, smoothWheel: true });
+    window.LS.lenis = lenis;
+  }
+  /* scroll to a number or an element; the sticky-header gap comes from CSS scroll-padding-top */
+  window.LS.scrollTo = (target) => {
+    const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const y = typeof target === 'number' ? target : Math.max(0, target.getBoundingClientRect().top + window.scrollY - pad);
+    window.LS.lenis ? window.LS.lenis.scrollTo(y) : window.scrollTo({ top: y, behavior: 'smooth' });
+  };
+  /* same-page anchors: smooth, offset measured at click time so sticky bars never cover the target */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href*="#"]'); if (!a || e.defaultPrevented) return;
+    const url = new URL(a.href, location.href); if (url.pathname !== location.pathname || !url.hash || url.hash.includes('=')) return;
+    const t = document.getElementById(decodeURIComponent(url.hash.slice(1))); if (!t) return;
+    e.preventDefault(); history.pushState(null, '', url.hash); window.LS.scrollTo(t);
+  });
+  $$('.rl,.tabs,.subnav__in,.table-scroll').forEach(el => el.setAttribute('data-lenis-prevent-horizontal', ''));
+
+  /* ---------- In-page navigation: highlight the section in view ---------- */
+  const sub = $('.subnav');
+  if (sub && 'IntersectionObserver' in window) {
+    const links = $$('a[href^="#"]', sub), map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const seen = new Set();
+    const so = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id));
+      const first = links.find(a => seen.has(a.getAttribute('href').slice(1)));
+      links.forEach(a => { const on = a === first; a.classList.toggle('is-active', on); on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'); });
+      if (first) { const r = first.parentElement; r.scrollLeft = first.offsetLeft - 24; }
+    }, { rootMargin: '-140px 0px -55% 0px' });
+    map.forEach((a, id) => { const t = document.getElementById(id); if (t) so.observe(t); });
+  }
 
   /* ---------- Reveal on scroll ---------- */
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;

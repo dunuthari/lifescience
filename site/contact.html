@@ -5,25 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact Us | LAUGFS Life Sciences</title>
 <meta name="description" content="Contact LAUGFS Life Sciences for supply enquiries, distribution, medical information, drug safety and product complaints.">
+<link rel="stylesheet" href="assets/css/lenis.css">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body data-page="contact">
+<body data-page="contact" data-no-contact>
 <main id="main">
-<section class="page-hero">
-  <div class="hero__bar"></div>
-  <div class="wrap page-hero__in">
-    <div><nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Contact</span></nav><span class="eyebrow">Contact us</span><h1 class="t-h1" style="margin-top:16px">Let’s talk.</h1></div>
-    <p class="t-lead">Supply, tenders, distribution or a general question. Tell us what you need and the right team will reply within 2 working days. <span class="tbc">TBC</span></p>
-  </div>
-</section>
+]]
 
-<section class="section" id="enquiry">
-  <div class="wrap split split--top">
-    <form class="flow__card reveal" data-demo novalidate aria-label="Enquiry">
+<section class="cb" id="enquiry" style="border-top:0">
+  <div class="cb__panel"><span class="eyebrow">Contact us</span><h1 style="font-size:clamp(40px,1.6rem + 3.4vw,76px);font-weight:500;letter-spacing:-.045em;line-height:1;color:var(--c-ink);margin:0;max-width:10ch">Let’s talk.</h1>
+    <div class="cb__mark" aria-hidden="true"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="176" fill="none" stroke="currentColor" stroke-width="26"/><svg x="64" y="30" width="272" height="340" viewBox="55 8 447 567"><path fill="currentColor" d="M290 55a42 42 0 0 1 84 0v161a42 42 0 0 0 42 42h39a41 41 0 0 1 0 82H330a40 40 0 0 1-40-40z"/><path fill="currentColor" transform="rotate(180 278.5 291.5)" d="M290 55a42 42 0 0 1 84 0v161a42 42 0 0 0 42 42h39a41 41 0 0 1 0 82H330a40 40 0 0 1-40-40z"/></svg></svg></div></div>
+  <div class="cb__form"><form class="" data-demo novalidate aria-label="Enquiry">
       <div data-hide-on-ok style="display:grid;gap:22px">
-        <h2 class="t-h3">Send an enquiry</h2>
+        <p class="lead">Supply, tenders, distribution or a general question. The right team will reply within 2 working days. <span class="tbc">TBC</span></p>
         <div class="field"><span class="field__label">Enquiry type <i>*</i></span>
           <div class="two" style="gap:10px" data-choices>
             <label class="choice"><input type="radio" name="t" required data-err="Choose an enquiry type.">Supply &amp; tenders</label>
@@ -40,18 +36,20 @@
         <div><button class="btn btn--primary" type="submit"><span class="btn__label">Send enquiry</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></button></div>
       </div>
       <div class="success" data-ok hidden tabindex="-1"><svg width="40" height="40" style="color:var(--c-green-deep)"><use href="#i-check"/></svg><h3 class="t-h3">Thank you. Your enquiry has been received.</h3><p class="t-small">Prototype only: nothing was sent.</p></div>
-    </form>
-    <div class="reveal" style="display:grid;gap:var(--gutter)">
-      <div class="notice notice--info"><svg width="20" height="20" style="flex:none"><use href="#i-alert"/></svg><div><b>Side effect or product problem?</b>Use the <a class="link" href="drug-safety.html#report">side effect form</a> or the <a class="link" href="report-complaint.html">complaint form</a> so it reaches the right team quickly.</div></div>
-      <div class="side-card"><span class="t-label">Corporate office</span><p class="t-h4" style="margin:0">LAUGFS Life Sciences (Pvt) Ltd</p><div class="kv"><div><span>Address</span>[address], Colombo <span class="tbc">TBC</span></div><div><span>Phone</span>+94 [number] <span class="tbc">TBC</span></div></div></div>
-      <div class="side-card"><span class="t-label">Manufacturing facility</span><p class="t-h4" style="margin:0">BOI Export Processing Zone, Koggala</p><div class="kv"><div><span>Address</span>[address] <span class="tbc">TBC</span></div><div><span>Visits</span>By appointment only</div></div></div>
-    </div>
+    </form></div>
+</section>
+
+<section class="sec">
+  <div class="wrap sh"><h2 class="h-l reveal">Offices &amp; direct channels</h2><p class="small reveal">Side effect or product problem? Use the <a class="link" href="drug-safety.html#report">side effect form</a> or the <a class="link" href="report-complaint.html">complaint form</a> so it reaches the right team quickly.</p></div>
+  <div class="wrap two-col" style="border-top:var(--border);padding-top:24px">
+    <div class="reveal"><span class="t-label" style="color:var(--c-ink)">Corporate office</span><p style="margin:10px 0 0;color:var(--c-ink)">LAUGFS Life Sciences (Pvt) Ltd<br>[address], Colombo <span class="tbc">TBC</span><br>+94 [number] <span class="tbc">TBC</span></p></div>
+    <div class="reveal"><span class="t-label" style="color:var(--c-ink)">Manufacturing facility</span><p style="margin:10px 0 0;color:var(--c-ink)">BOI Export Processing Zone, Koggala<br>[address] <span class="tbc">TBC</span><br>Visits by appointment only</p></div>
   </div>
 </section>
 
-<section class="section section--surface">
+<section class="grey sec">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 class="t-h1">Contact the right team.</h2><p class="t-lead">Direct lines for specialist enquiries.</p></div>
+    <div class="sh reveal"><h2 class="h-l">Contact the right team.</h2><p class="small">Direct lines for specialist enquiries.</p></div>
     <div class="cards-3">
       <div class="side-card reveal" style="background:#fff"><svg width="24" height="24"><use href="#i-mail"/></svg><h3 class="t-h4">General enquiries</h3><div class="kv"><div><span>Email</span>info@laugfslifesciences.lk <span class="tbc">TBC</span></div></div></div>
       <div class="side-card reveal" style="background:#fff"><svg width="24" height="24"><use href="#i-chat"/></svg><h3 class="t-h4">Medical information</h3><div class="kv"><div><span>Email</span>medinfo@laugfslifesciences.lk <span class="tbc">TBC</span></div></div><a class="link-arrow" href="healthcare-professionals.html#request">Request form <svg width="16" height="16"><use href="#arrow"/></svg></a></div>
@@ -63,7 +61,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="sec">
   <div class="wrap">
     <h2 class="t-h2 reveal" style="margin-bottom:24px">Find us</h2>
     <div class="map reveal" role="img" aria-label="Map placeholder showing the Colombo office and the Koggala facility">
@@ -74,6 +72,7 @@
   </div>
 </section>
 </main>
+<script src="assets/js/lenis.min.js"></script>
 <script src="assets/js/site.js"></script>
 
 </body>

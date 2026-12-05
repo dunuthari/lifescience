@@ -2,15 +2,9 @@ title: Report a Product Complaint
 desc: Report a quality problem with a LAUGFS Life Sciences product: leaks, damaged packs, label problems, particles or suspected counterfeits. Get a PTC reference number.
 page: report-complaint
 
-<section class="page-hero">
-  <div class="hero__bar"></div>
-  <div class="wrap page-hero__in">
-    <div>[[crumb Home|index.html;Quality|quality.html;Report a product complaint]]<span class="eyebrow">Product technical complaint</span><h1 class="t-h1" style="margin-top:16px">Report a problem with a product.</h1></div>
-    <p class="t-lead">Leaking bag, damaged pack, wrong label or something in the solution? Tell us in three short steps. Keep the product and packaging if you can.</p>
-  </div>
-</section>
+[[hero Product technical complaint|Report a problem with a product.|Leaking bag, damaged pack, wrong label or something in the solution? Tell us in three short steps. Keep the product and packaging if you can.]]
 
-<section class="section" style="padding-top:clamp(32px,5vw,64px)">
+<section class="sec" style="padding-top:clamp(32px,5vw,64px)">
   <div class="wrap">
     <form class="flow" id="ptc" novalidate aria-label="Product complaint">
       <div class="stepper" id="stepper" aria-label="Progress">
@@ -91,15 +85,10 @@ page: report-complaint
   </div>
 </section>
 
-<section class="section section--surface">
+<section class="grey sec">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 class="t-h1">How we handle complaints.</h2><p class="t-lead">Every complaint is investigated by our Quality Assurance team, independently of Production.</p></div>
-    <div class="rule-grid reveal" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-      <div class="feature" style="min-height:0;background:#fff"><span class="t-label">01</span><h3 class="t-h4">Logged</h3><p class="t-small">You get a PTC reference straight away.</p></div>
-      <div class="feature" style="min-height:0;background:#fff"><span class="t-label">02</span><h3 class="t-h4">Investigated</h3><p class="t-small">We check batch records, retained samples and, if possible, the product itself.</p></div>
-      <div class="feature" style="min-height:0;background:#fff"><span class="t-label">03</span><h3 class="t-h4">Corrected</h3><p class="t-small">We fix the root cause through corrective and preventive action.</p></div>
-      <div class="feature" style="min-height:0;background:#fff"><span class="t-label">04</span><h3 class="t-h4">Answered</h3><p class="t-small">We tell you what we found and what we did.</p></div>
-    </div>
+    <div class="sh reveal"><h2 class="h-l">How we handle complaints.</h2><p class="small">Every complaint is investigated by our Quality Assurance team, independently of Production.</p></div>
+    <div class="steps4 reveal"><div><span class="t-label">01</span><div><b>Logged</b><p>You get a PTC reference straight away.</p></div></div><div><span class="t-label">02</span><div><b>Investigated</b><p>We check batch records, retained samples and, if possible, the product itself.</p></div></div><div><span class="t-label">03</span><div><b>Corrected</b><p>We fix the root cause through corrective and preventive action.</p></div></div><div><span class="t-label">04</span><div><b>Answered</b><p>We tell you what we found and what we did.</p></div></div></div>
     <div class="split" style="margin-top:var(--s-7,64px);align-items:start">
       <div class="reveal"><h3 class="t-label" style="margin-bottom:12px">Complaint categories</h3><ul class="mission"><li>Container: leaks, seal or port defects</li><li>Labelling: missing, wrong or unreadable</li><li>Solution: particles, cloudiness, colour</li><li>Suspected counterfeit</li></ul></div>
       <div class="side-card reveal" style="background:#fff"><span class="t-label">Prefer to call?</span><p class="t-h4" style="margin:0">Complaints hotline</p><div class="kv"><div><span>Phone</span>+94 [number] [[tbc]]</div><div><span>Email</span>quality@laugfslifesciences.lk [[tbc]]</div><div><span>Hours</span>Mon–Fri, 8.30am–5.00pm [[tbc]]</div></div></div>
@@ -119,7 +108,7 @@ page: report-complaint
     back.hidden = n === 0; label.textContent = n === steps.length - 1 ? 'Send complaint' : 'Continue';
     status.textContent = `Step ${n + 1} of ${steps.length}`;
     const h = steps[n].querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true });
-    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    LS.scrollTo(form);
   }
   next.addEventListener('click', () => {
     if (!LS.validate(steps[i])) return;
