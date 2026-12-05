@@ -445,3 +445,7 @@ img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;disp
 .sc__vis:has(img.photo) .sc__title{color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .sc__vis:has(img.photo) .sc__cap{color:#fff;opacity:.9}
 .sc__thumb{position:relative;overflow:hidden}
+.sc__vis:has(img.photo)::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(9,22,40,.55) 0%,rgba(9,22,40,0) 34%,rgba(9,22,40,0) 70%,rgba(9,22,40,.5) 100%)}
+.sc__vis .sc__title,.sc__vis .sc__cap{z-index:2}
+.photo-credit{font:500 10px var(--font-mono);letter-spacing:.06em;color:var(--c-text-3)}
+.sc__stage:has(img.photo) .sc__panel{background:#fff;z-index:3}
