@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAUGFS Life Sciences — Design System v1.0</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* documentation-only styles (not part of the system) */
+  .ds-sec{padding-block:var(--sp-9);border-bottom:var(--border)}
+  .ds-head{display:grid;grid-template-columns:280px 1fr;gap:var(--sp-7);margin-bottom:var(--sp-7)}
+  .ds-num{font-family:var(--font-mono);font-size:12px;color:var(--muted);letter-spacing:.08em}
+  .ds-sub{margin:var(--sp-8) 0 var(--sp-5);display:flex;align-items:center;gap:12px}
+  .ds-sub h3{margin:0;font-size:var(--fs-h4);font-weight:600;color:var(--c-ink)}
+  .ds-sub span{flex:1;height:1px;background:var(--c-line)}
+  .ds-demo{border:var(--border);padding:var(--sp-6);background:var(--c-white)}
+  .ds-demo--surface{background:var(--surface)}
+  .ds-row{display:flex;flex-wrap:wrap;gap:var(--sp-5);align-items:center}
+  .ds-cap{font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.04em;margin-top:10px}
+  .ds-swatch{border:var(--border);background:var(--c-white)}
+  .ds-swatch__chip{height:120px;border-bottom:var(--border);position:relative}
+  .ds-swatch__chip span{position:absolute;left:12px;bottom:10px;font:500 12px var(--font-sans)}
+  .ds-swatch__meta{padding:14px;display:grid;gap:4px;font-size:12px}
+  .ds-swatch__meta b{font-size:14px;color:var(--c-ink)}
+  .ds-swatch__meta code{font-family:var(--font-mono);color:var(--c-ink)}
+  .ds-ratio{display:flex;height:56px;border:var(--border)}
+  .ds-ratio div{display:flex;align-items:flex-end;padding:8px;font:500 11px var(--font-mono)}
+  .ds-type-row{display:grid;grid-template-columns:200px 1fr;gap:var(--sp-5);align-items:baseline;padding:var(--sp-5) 0;border-bottom:var(--border)}
+  .ds-type-row:first-child{border-top:var(--border)}
+  .ds-space{display:flex;align-items:center;gap:16px;font:12px var(--font-mono);color:var(--muted)}
+  .ds-space i{display:block;height:16px;background:var(--c-blue)}
+  .ds-cols{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);height:140px}
+  .ds-cols div{background:var(--c-blue-tint);border-left:1px solid var(--c-blue);border-right:1px solid var(--c-blue)}
+  .ds-do,.ds-dont{border-top:3px solid var(--c-green-deep);padding-top:12px}
+  .ds-dont{border-top-color:var(--c-error)}
+  .ds-do b{color:var(--c-green-deep)} .ds-dont b{color:var(--c-error)}
+  .ds-toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--sp-6)}
+  .ds-toc a{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border:var(--border);text-decoration:none;color:var(--c-ink)}
+  .ds-toc a:hover{border-color:var(--c-ink)}
+  .ds-curve{border-radius:var(--radius)}
+  .ds-iconset{display:grid;grid-template-columns:repeat(8,1fr);border-top:var(--border);border-left:var(--border)}
+  .ds-iconset div{aspect-ratio:1;border-right:var(--border);border-bottom:var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:11px var(--font-mono);color:var(--muted);color:var(--c-ink)}
+  .ds-iconset small{color:var(--muted);font-size:10px}
+  .ds-ease{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter)}
+  .ds-ease .track{height:44px;border:var(--border);position:relative;overflow:hidden;margin-bottom:10px}
+  .ds-ease .track i{position:absolute;top:8px;left:8px;width:26px;height:26px;background:var(--c-blue);animation:slide 2.4s infinite alternate}
+  @keyframes slide{to{left:calc(100% - 34px)}}
+  .ph-art{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--c-blue);background:var(--c-grey-50)}
+  @media(max-width:900px){.ds-head{grid-template-columns:1fr}.ds-iconset{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- ===== SVG sprite ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Life Sciences mark: redrawn from supplied PNG. Replace with the official vector before launch. -->
+    <symbol id="mark" viewBox="55 8 447 567">
+      <path fill="#04A6E1" d="M290 55a42 42 0 0 1 84 0v161a42 42 0 0 0 42 42h39a41 41 0 0 1 0 82H330a40 40 0 0 1-40-40z"/>
+      <path fill="#7FBC03" transform="rotate(180 278.5 291.5)" d="M290 55a42 42 0 0 1 84 0v161a42 42 0 0 0 42 42h39a41 41 0 0 1 0 82H330a40 40 0 0 1-40-40z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 16 16"><path d="M1.5 8h12M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+    <symbol id="arrow-dl" viewBox="0 0 16 16"><path d="M8 1.5v10M3.5 7.5 8 12l4.5-4.5M2 14.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+    <!-- 24px line icons: 1.5 stroke, square caps, mitre joins -->
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.5 4.4 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.6 6-11z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 3h12v13l-3 3H9l-3-3zM10 19v2.5h4V19M9 8h6M9 11h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 4.8 3.4 8.4 8 10 4.6-1.6 8-5.2 8-10v-6zM8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2.5 21V10l5 3V10l5 3V10l5 3V3.5h4V21zM2.5 21h19M7 17h2M12 17h2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 2.5h6M10 2.5v6L4 20.5h16l-6-12v-6M7 15h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20.5h20zM12 9.5v5M12 17v.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M5 2.5h10l4 4v15H5zM15 2.5v4h4M8.5 11h7M8.5 14.5h7M8.5 18h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M3 4h18v12H9l-6 4.5zM7.5 9h9M7.5 12h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M10.5 3.5a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM15.5 15.5l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16zM4 20l9-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12zM12 7a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M3.5 16v4.5h17V16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <!-- line-art illustrations (blue, 1.25 stroke) -->
+    <symbol id="art-bag" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.25"><path d="M34 10h52v70L74 96H46L34 80z"/><path d="M40 16h40v60L70 88H50L40 76z"/><path d="M46 22h28v50l-8 10H54l-8-10z"/><path d="M52 96v14h7V96M61 96v14h7V96"/><path d="M52 40h16M52 48h16M52 56h10"/></g></symbol>
+    <symbol id="art-squares" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.25"><rect x="10" y="10" width="100" height="100"/><rect x="22" y="22" width="76" height="76"/><rect x="34" y="34" width="52" height="52"/><rect x="46" y="46" width="28" height="28"/><path d="M52 60l6 6 10-12"/></g></symbol>
+    <symbol id="art-lines" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.25"><path d="M20 10v100M32 10v100M44 10c0 40 6 60 0 100M56 10c4 40 10 60 0 100M68 10c8 40 14 60 0 100M80 10c12 40 18 60 0 100M92 10c16 40 22 60 4 100"/></g></symbol>
+    <symbol id="art-drop" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.25"><path d="M60 8c20 26 36 46 36 66a36 36 0 0 1-72 0C24 54 40 34 60 8z"/><path d="M60 26c14 18 26 34 26 48a26 26 0 0 1-52 0c0-14 12-30 26-48z"/><path d="M60 44c8 10 16 20 16 30a16 16 0 0 1-32 0c0-10 8-20 16-30z"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- ===== Live header ===== -->
+<div class="util-bar"><span>For healthcare professionals in Sri Lanka</span><nav><a href="#">Report a Side Effect</a><a href="#">Report a Complaint</a><a href="#">Download Centre</a><a href="#">Search</a></nav></div>
+<header class="header">
+  <a class="header__brand" href="#"><svg width="30" height="38"><use href="#mark"/></svg><span class="wordmark"><b>LAUGFS</b><span>Life Sciences</span></span></a>
+  <nav class="header__nav"><a href="#" aria-current="page">About</a><a href="#">Manufacturing</a><a href="#">Products</a><a href="#">Quality</a><a href="#">Healthcare Professionals</a><a href="#">News</a><a href="#">Careers</a></nav>
+  <div class="header__cta"><a class="btn btn--primary btn--sm" href="#"><span class="btn__label">Contact</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a></div>
+</header>
+
+<!-- ===== Cover ===== -->
+<section class="hero">
+  <div class="hero__bar"></div>
+  <div class="container" style="padding-block:var(--sp-10) var(--sp-9)">
+    <div class="eyebrow">Design System · v1.0 · Light theme</div>
+    <h1 class="t-display" style="margin:var(--sp-5) 0 var(--sp-6);max-width:14ch">Precision you can see. Care you can trust.</h1>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:var(--sp-7);flex-wrap:wrap">
+      <p class="t-lead" style="max-width:52ch">The visual language for the LAUGFS Life Sciences website: white, square, hairline-precise and calm. It takes the Life Sciences blue and green as accents, and keeps LAUGFS yellow as the Group's signature.</p>
+      <div class="ds-row"><a class="btn btn--primary btn--lg" href="#components"><span class="btn__label">View components</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a><a class="btn btn--secondary btn--lg" href="#colour"><span class="btn__label">Colour</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a></div>
+    </div>
+    <nav class="ds-toc"><a href="#principles">01 Principles</a><a href="#brand">02 Brand</a><a href="#colour">03 Colour</a><a href="#type">04 Typography</a><a href="#layout">05 Space &amp; grid</a><a href="#shape">06 Shape &amp; lines</a><a href="#icons">07 Icons &amp; art</a><a href="#motion">08 Motion</a><a href="#components">09 Components</a><a href="#a11y">10 Accessibility</a></nav>
+  </div>
+  <div class="stats container" style="padding:0;max-width:none">
+    <div class="stat"><span class="t-label">Theme</span><div><div class="stat__value">Light<sup>■</sup></div><p class="t-small">White background on every page. No dark mode.</p></div></div>
+    <div class="stat"><span class="t-label">Corner radius</span><div><div class="stat__value">0px</div><p class="t-small">Square buttons, cards, inputs and images.</p></div></div>
+    <div class="stat"><span class="t-label">Typefaces</span><div><div class="stat__value">2</div><p class="t-small">Manrope (LAUGFS Group) + IBM Plex Mono labels.</p></div></div>
+    <div class="stat"><span class="t-label">Accessibility</span><div><div class="stat__value">AA</div><p class="t-small">WCAG 2.1 AA contrast on all text pairs.</p></div></div>
+  </div>
+</section>
+
+<main class="container">
+
+<!-- 01 PRINCIPLES -->
+<section class="ds-sec" id="principles">
+  <div class="ds-head"><div class="ds-num">01 / PRINCIPLES</div><div><h2 class="t-h1">Four rules behind every decision.</h2></div></div>
+  <div class="rule-grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="feature"><div class="feature__art"><svg width="96" height="96"><use href="#art-squares"/></svg></div><span class="t-label">01</span><h3 class="t-h3">Clinical clarity</h3><p class="t-small">White space and calm typography. A pharmacist should find what they need in seconds.</p></div>
+    <div class="feature"><div class="feature__art"><svg width="96" height="96"><use href="#art-lines"/></svg></div><span class="t-label">02</span><h3 class="t-h3">Square precision</h3><p class="t-small">0px corners and hairline grids express engineering, sterility and control.</p></div>
+    <div class="feature"><div class="feature__art"><svg width="96" height="96"><use href="#art-drop"/></svg></div><span class="t-label">03</span><h3 class="t-h3">Colour with purpose</h3><p class="t-small">Neutrals do the work. Blue and green guide the eye. Yellow signs off for the Group.</p></div>
+    <div class="feature"><div class="feature__art"><svg width="96" height="96"><use href="#art-bag"/></svg></div><span class="t-label">04</span><h3 class="t-h3">Smooth, never showy</h3><p class="t-small">Motion is slow-in, fast-settle and purposeful. Nothing bounces or spins.</p></div>
+  </div>
+</section>
+
+<!-- 02 BRAND -->
+<section class="ds-sec" id="brand">
+  <div class="ds-head"><div class="ds-num">02 / BRAND ARCHITECTURE</div><div><h2 class="t-h1">A Life Sciences business, endorsed by LAUGFS.</h2><p class="t-lead" style="margin-top:16px;max-width:60ch">Life Sciences leads with its own healthcare mark and colours. The LAUGFS Holdings relationship is shown with small, consistent yellow touches. Yellow is never a competing main colour.</p></div></div>
+  <div class="grid">
+    <div class="ds-demo" style="grid-column:span 7;display:flex;align-items:center;justify-content:center;min-height:340px;position:relative">
+      <div style="display:flex;align-items:center;gap:22px"><svg width="86" height="110"><use href="#mark"/></svg><div class="wordmark"><b style="font-size:34px">LAUGFS</b><span style="font-size:24px">Life Sciences</span></div></div>
+      <span class="ds-cap" style="position:absolute;left:16px;bottom:12px">Primary lockup · on white only · wordmark placeholder until official artwork is supplied</span>
+    </div>
+    <div style="grid-column:span 5;display:grid;gap:var(--gutter)">
+      <div class="ds-demo"><span class="t-label">Endorsement line</span><div style="margin-top:14px"><span class="endorse">A LAUGFS Holdings company</span></div><p class="ds-cap">Footer, About page, press releases</p></div>
+      <div class="ds-demo"><span class="t-label">Group signature touches (yellow)</span><ul class="t-small" style="margin:12px 0 0;padding-left:18px;line-height:1.9;color:var(--c-ink)"><li>6px yellow edge bar on the home hero</li><li>4px yellow top rule on the footer</li><li>Yellow square in the endorsement line</li><li>Group-related eyebrows (e.g. “Our history”)</li></ul></div>
+      <div class="ds-demo"><span class="t-label">Mark rules</span><p class="t-small" style="margin-top:10px;color:var(--c-ink)">Clear space = width of one stroke on all sides. Minimum height 24px on screen. Never recolour, rotate, outline or place on a photo without a white panel.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 COLOUR -->
+<section class="ds-sec" id="colour">
+  <div class="ds-head"><div class="ds-num">03 / COLOUR</div><div><h2 class="t-h1">Mostly white. Precisely accented.</h2><p class="t-lead" style="margin-top:16px;max-width:60ch">Three groups with strict roles. If you're unsure, use a neutral.</p></div></div>
+
+  <div class="ds-ratio">
+    <div style="flex:70;background:#fff">White 70%</div>
+    <div style="flex:14;background:var(--c-grey-50);border-left:var(--border)">Greys 14%</div>
+    <div style="flex:8;background:var(--c-ink);color:#fff">Ink 8%</div>
+    <div style="flex:5;background:var(--c-blue)">Blue</div>
+    <div style="flex:2;background:var(--c-green)"></div>
+    <div style="flex:1;background:var(--c-yellow)"></div>
+  </div>
+  <p class="ds-cap">Target share of a typical page: neutrals ≈ 90% · Life Sciences blue/green ≈ 8% · LAUGFS yellow ≤ 2%</p>
+
+  <div class="ds-sub"><h3>Life Sciences accents</h3><span></span></div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--c-blue)"><span>Aa 6.3:1 with ink</span></div><div class="ds-swatch__meta"><b>LS Blue</b><code>#04A6E1 · --c-blue</code><span>Button chips, icon tiles, line art, active bars. Not for text on white.</span></div></div>
+    <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--c-blue-deep)"><span style="color:#fff">Aa 5.0:1</span></div><div class="ds-swatch__meta"><b>Blue Deep</b><code>#0077A8 · --c-blue-deep</code><span>Text links, focus ring, button hover, info.</span></div></div>
+    <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--c-green)"><span>Aa 7.6:1 with ink</span></div><div class="ds-swatch__meta"><b>LS Green</b><code>#7FBC03 · --c-green</code><span>Success, completed steps, sustainability, second data series.</span></div></div>
+    <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--c-green-deep)"><span style="color:#fff">Aa 5.1:1</span></div><div class="ds-swatch__meta"><b>Green Deep</b><code>#4E7A00 · --c-green-deep</code><span>Green text, success messages.</span></div></div>
+  </div>
+
+  <div class="ds-sub"><h3>LAUGFS Holdings signature</h3><span></span></div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--c-yellow)"><span>Aa 10.2:1 with ink</span></div><div class="ds-swatch__meta"><b>LAUGFS Yellow</b><code>#FFB900 · --c-yellow</code><span>Endorsement marks only. Never text, buttons or large fills.</span></div></div>
+    <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--c-navy)"><span style="color:#fff">Aa 13.5:1</span></div><div class="ds-swatch__meta"><b>LAUGFS Navy</b><code>#1D2C59 · --c-navy</code><span>The endorsement line text only.</span></div></div>
+    <div class="ds-do" style="grid-column:span 2"><b>Do</b><p class="t-small" style="color:var(--c-ink)">Use yellow as a small, sharp signature: an edge bar, a square or a rule. Keep it to one or two touches per screen.</p><div class="ds-dont" style="margin-top:16px"><b>Don't</b><p class="t-small" style="color:var(--c-ink)">Don't use the Group green #329946 on this site. It clashes with LS Green. Don't put blue and yellow side by side as equal colours.</p></div></div>
+  </div>
+
+  <div class="ds-sub"><h3>Neutrals</h3><span></span></div>
+  <div class="grid" style="grid-template-columns:repeat(8,1fr)">
+    <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#fff"></div><div class="ds-swatch__meta"><b>White</b><code>#FFFFFF</code><span>Page</span></div></div>
+    <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--c-grey-25)"></div><div class="ds-swatch__meta"><b>Grey 25</b><code>#FAFAFB</code><span>Band</span></div></div>
+    <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--c-grey-50)"></div><div class="ds-swatch__meta"><b>Grey 50</b><code>#F5F6F7</code><span>Surface</span></div></div>
+    <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--c-grey-100)"></div><div class="ds-swatch__meta"><b>Grey 100</b><code>#ECEEF0</code><span>Hover</span></div></div>
+    <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--c-line)"></div><div class="ds-swatch__meta"><b>Line</b><code>#E1E4E8</code><span>Hairlines</span></div></div>
+    <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--c-line-strong)"></div><div class="ds-swatch__meta"><b>Line Strong</b><code>#C9CED4</code><span>Inputs</span></div></div>
+    <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--c-text-2)"></div><div class="ds-swatch__meta"><b>Text 2</b><code>#4B5058</code><span>Body 8.1:1</span></div></div>
+    <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--c-ink)"></div><div class="ds-swatch__meta"><b>Ink</b><code>#17191E</code><span>Headings 17.6:1</span></div></div>
+  </div>
+
+  <div class="ds-sub"><h3>Feedback</h3><span></span></div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="notice notice--info"><div><b>Info</b>#0077A8 on #E6F6FC</div></div>
+    <div class="notice notice--success"><div><b>Success</b>#4E7A00 on #F2F8E6</div></div>
+    <div class="notice notice--warning"><div><b>Warning</b>#8A6400 on #FFF6DD</div></div>
+    <div class="notice notice--error"><div><b>Error</b>#B42318 on #FEF3F2</div></div>
+  </div>
+</section>
+
+<!-- 04 TYPE -->
+<section class="ds-sec" id="type">
+  <div class="ds-head"><div class="ds-num">04 / TYPOGRAPHY</div><div><h2 class="t-h1">Manrope speaks. Mono labels.</h2><p class="t-lead" style="margin-top:16px;max-width:60ch">Manrope is the LAUGFS Group typeface. Medium weight with tight tracking gives large headlines a calm, engineered feel. IBM Plex Mono labels add a precise, laboratory tone.</p></div></div>
+  <div class="grid">
+    <div class="ds-demo" style="grid-column:span 7"><span class="t-label">Primary · Manrope · 400 / 500 / 600 / 700</span><div style="font-size:120px;line-height:1;letter-spacing:-.04em;color:var(--c-ink);font-weight:500;margin-top:12px">Aa Gg 05</div><p class="t-small" style="margin-top:10px">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 % w/v ml</p></div>
+    <div class="ds-demo" style="grid-column:span 5"><span class="t-label">Labels · IBM Plex Mono · 400 / 500</span><div style="font-family:var(--font-mono);font-size:72px;line-height:1;color:var(--c-ink);margin-top:12px">Aa 09</div><p class="t-label" style="margin-top:22px;color:var(--c-ink)">BATCH B24-0912 · ISO 9001:2015</p></div>
+  </div>
+  <div style="margin-top:var(--sp-7)">
+    <div class="ds-type-row"><div class="t-label">Display<br>48–96 / 1.02 / 500 / −3.5%</div><div class="t-display">Advancing healthcare.</div></div>
+    <div class="ds-type-row"><div class="t-label">H1<br>40–68 / 1.1 / 500 / −3.5%</div><div class="t-h1">Form-Fill-Seal, first in Sri Lanka.</div></div>
+    <div class="ds-type-row"><div class="t-label">H2<br>32–48 / 1.1 / 500 / −2.5%</div><div class="t-h2">Quality is designed in from the start.</div></div>
+    <div class="ds-type-row"><div class="t-label">H3<br>24–32 / 1.2 / 500</div><div class="t-h3">Sodium Chloride Intravenous Infusion BP 0.9% w/v</div></div>
+    <div class="ds-type-row"><div class="t-label">H4<br>20 / 1.3 / 600</div><div class="t-h4">Quality Control Laboratory</div></div>
+    <div class="ds-type-row"><div class="t-label">Lead<br>18–20 / 1.55 / 400</div><p class="t-lead">Every bag we make is formed, filled and sealed in one continuous, automated process.</p></div>
+    <div class="ds-type-row"><div class="t-label">Body<br>16 / 1.6 / 400 · max 68ch</div><p class="t-body" style="max-width:68ch">Our Quality Management System defines how each process is carried out, who is responsible, and how every activity is recorded, so each batch can be traced from raw material to patient.</p></div>
+    <div class="ds-type-row"><div class="t-label">Small<br>14 / 1.6 / 400</div><p class="t-small">Store below 25°C. Do not freeze. Protect from light.</p></div>
+    <div class="ds-type-row"><div class="t-label">Label (mono)<br>12 / caps / +8%</div><div class="eyebrow">Quality &amp; compliance</div></div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:var(--sp-6)">
+    <div class="ds-do"><b>Do</b><p class="t-small" style="color:var(--c-ink)">Write headlines in sentence case. Short, declarative statements may end with a full stop, e.g. “Precision at scale.”</p></div>
+    <div class="ds-do"><b>Do</b><p class="t-small" style="color:var(--c-ink)">Use mono for labels, batch numbers, certificates and data only.</p></div>
+    <div class="ds-dont"><b>Don't</b><p class="t-small" style="color:var(--c-ink)">Don't set headings in bold 800, all caps, or a colour other than ink.</p></div>
+  </div>
+</section>
+
+<!-- 05 LAYOUT -->
+<section class="ds-sec" id="layout">
+  <div class="ds-head"><div class="ds-num">05 / SPACE &amp; GRID</div><div><h2 class="t-h1">Generous space. Strict grid.</h2></div></div>
+  <div class="grid">
+    <div style="grid-column:span 5;display:grid;gap:12px">
+      <span class="t-label">Spacing scale · 4px base</span>
+      <div class="ds-space"><i style="width:4px"></i>sp-1 · 4</div><div class="ds-space"><i style="width:8px"></i>sp-2 · 8</div><div class="ds-space"><i style="width:12px"></i>sp-3 · 12</div><div class="ds-space"><i style="width:16px"></i>sp-4 · 16</div><div class="ds-space"><i style="width:24px"></i>sp-5 · 24</div><div class="ds-space"><i style="width:32px"></i>sp-6 · 32</div><div class="ds-space"><i style="width:48px"></i>sp-7 · 48</div><div class="ds-space"><i style="width:64px"></i>sp-8 · 64</div><div class="ds-space"><i style="width:96px"></i>sp-9 · 96</div><div class="ds-space"><i style="width:128px"></i>sp-10 · 128</div>
+    </div>
+    <div style="grid-column:span 7">
+      <span class="t-label">12-column grid · max 1440 · gutter 16–24 · margin 20–64</span>
+      <div class="ds-cols" style="margin-top:12px"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      <table class="table" style="margin-top:var(--sp-6)"><thead><tr><th>Breakpoint</th><th>Width</th><th>Columns</th><th>Nav</th></tr></thead><tbody><tr><td>Mobile</td><td>&lt; 640</td><td>4</td><td>Menu + sticky report bar</td></tr><tr><td>Tablet</td><td>640–1024</td><td>8</td><td>Menu</td></tr><tr><td>Desktop</td><td>1024–1440</td><td>12</td><td>Full header</td></tr><tr><td>Wide</td><td>&gt; 1440</td><td>12, centred</td><td>Full header</td></tr></tbody></table>
+      <p class="ds-cap">Section padding: 64 → 128px (fluid). Body text never wider than 68 characters.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 SHAPE -->
+<section class="ds-sec" id="shape">
+  <div class="ds-head"><div class="ds-num">06 / SHAPE, LINES &amp; DEPTH</div><div><h2 class="t-h1">Square corners. Hairlines, not shadows.</h2></div></div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="ds-demo"><div style="height:90px;background:var(--c-ink)"></div><p class="ds-cap">Radius 0 · everything</p></div>
+    <div class="ds-demo"><div style="height:90px;border:var(--border)"></div><p class="ds-cap">1px #E1E4E8 · dividers, grids</p></div>
+    <div class="ds-demo"><div style="height:90px;border:var(--border-strong)"></div><p class="ds-cap">1px #C9CED4 · inputs, cards</p></div>
+    <div class="ds-demo ds-demo--surface"><div style="height:90px;background:#fff;box-shadow:var(--shadow-pop)"></div><p class="ds-cap">Shadow · menus &amp; dropdowns only</p></div>
+  </div>
+  <p class="t-small" style="margin-top:16px">The only round shapes are the logo mark and radio buttons, which stay round so people recognise them.</p>
+</section>
+
+<!-- 07 ICONS -->
+<section class="ds-sec" id="icons">
+  <div class="ds-head"><div class="ds-num">07 / ICONS &amp; LINE ART</div><div><h2 class="t-h1">Drawn with one thin line.</h2><p class="t-lead" style="margin-top:16px;max-width:60ch">Icons are 24px, 1.5px stroke, square ends and ink-coloured. Larger line-art illustrations are LS Blue and stand in for photography on feature cards.</p></div></div>
+  <div class="ds-iconset">
+    <div><svg width="24" height="24"><use href="#i-bag"/></svg>IV bag</div><div><svg width="24" height="24"><use href="#i-drop"/></svg>Fluid</div><div><svg width="24" height="24"><use href="#i-shield"/></svg>Quality</div><div><svg width="24" height="24"><use href="#i-factory"/></svg>Facility</div><div><svg width="24" height="24"><use href="#i-flask"/></svg>R&amp;D / Lab</div><div><svg width="24" height="24"><use href="#i-alert"/></svg>Side effect</div><div><svg width="24" height="24"><use href="#i-box"/></svg>Complaint</div><div><svg width="24" height="24"><use href="#i-doc"/></svg>Document</div>
+    <div><svg width="24" height="24"><use href="#i-chat"/></svg>Med. info</div><div><svg width="24" height="24"><use href="#i-phone"/></svg>Hotline</div><div><svg width="24" height="24"><use href="#i-search"/></svg>Search</div><div><svg width="24" height="24"><use href="#i-leaf"/></svg>ESG</div><div><svg width="24" height="24"><use href="#i-pin"/></svg>Location</div><div><svg width="24" height="24"><use href="#i-upload"/></svg>Upload</div><div><svg width="24" height="24"><use href="#i-menu"/></svg>Menu</div><div><svg width="16" height="16"><use href="#arrow"/></svg>Arrow</div>
+  </div>
+  <div class="rule-grid" style="grid-template-columns:repeat(4,1fr);margin-top:var(--sp-6)">
+    <div class="ph-art" style="aspect-ratio:1;color:var(--c-blue)"><svg width="140" height="140"><use href="#art-bag"/></svg></div>
+    <div class="ph-art" style="aspect-ratio:1"><svg width="140" height="140"><use href="#art-squares"/></svg></div>
+    <div class="ph-art" style="aspect-ratio:1"><svg width="140" height="140"><use href="#art-lines"/></svg></div>
+    <div class="ph-art" style="aspect-ratio:1"><svg width="140" height="140"><use href="#art-drop"/></svg></div>
+  </div>
+  <p class="ds-cap">Photography: real Koggala facility and team, natural light, cool-neutral grade, square crops, no stock photos of doctors.</p>
+</section>
+
+<!-- 08 MOTION -->
+<section class="ds-sec" id="motion">
+  <div class="ds-head"><div class="ds-num">08 / MOTION</div><div><h2 class="t-h1">Minimal and smooth.</h2><p class="t-lead" style="margin-top:16px;max-width:60ch">One signature curve, three speeds. Motion explains a change, then gets out of the way. Everything turns off when the visitor has reduced motion enabled.</p></div></div>
+  <div class="ds-ease">
+    <div><div class="track"><i style="animation-timing-function:cubic-bezier(.625,.05,0,1);animation-duration:.3s;animation-iteration-count:infinite;animation-direction:alternate;animation-delay:0s"></i></div><b class="t-h4">Hover · 150ms</b><p class="t-small">Colour and border changes.</p></div>
+    <div><div class="track"><i style="animation-timing-function:cubic-bezier(.625,.05,0,1);animation-duration:1.2s"></i></div><b class="t-h4">Interaction · 300ms</b><p class="t-small">Button arrow swap, nav underline, accordion, tabs.</p></div>
+    <div><div class="track"><i style="animation-timing-function:cubic-bezier(.625,.05,0,1);animation-duration:2.4s"></i></div><b class="t-h4">Reveal · 600ms</b><p class="t-small">Sections fade up 24px once, as they scroll into view.</p></div>
+  </div>
+  <p class="ds-cap">--ease: cubic-bezier(.625, .05, 0, 1) · No bounce, parallax overload, auto-playing carousels or spinning elements.</p>
+</section>
+
+<!-- 09 COMPONENTS -->
+<section class="ds-sec" id="components">
+  <div class="ds-head"><div class="ds-num">09 / COMPONENTS</div><div><h2 class="t-h1">Building blocks.</h2><p class="t-lead" style="margin-top:16px;max-width:60ch">All components are in <code>components.css</code> and are ready to become the WordPress theme's blocks. Hover over the buttons to see the arrow swap.</p></div></div>
+
+  <div class="ds-sub"><h3>Buttons</h3><span></span></div>
+  <div class="ds-demo">
+    <div class="ds-row">
+      <a class="btn btn--primary" href="#"><span class="btn__label">Send a supply enquiry</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a>
+      <a class="btn btn--secondary" href="#"><span class="btn__label">Visit our facility</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a>
+      <a class="btn btn--ghost" href="#"><span class="btn__label">Package insert</span><span class="btn__icon"><svg><use href="#arrow-dl"/></svg><svg><use href="#arrow-dl"/></svg></span></a>
+      <span class="btn is-disabled"><span class="btn__label">Disabled</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></span>
+      <a class="link-arrow" href="#">Read more <svg width="16" height="16"><use href="#arrow"/></svg></a>
+      <button class="btn-icon" aria-label="Search"><svg width="20" height="20"><use href="#i-search"/></svg></button>
+    </div>
+    <div class="ds-row" style="margin-top:var(--sp-5)">
+      <a class="btn btn--primary btn--sm" href="#"><span class="btn__label">Small · 36</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a>
+      <a class="btn btn--primary" href="#"><span class="btn__label">Medium · 44</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a>
+      <a class="btn btn--primary btn--lg" href="#"><span class="btn__label">Large · 52</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a>
+    </div>
+    <p class="ds-cap">Primary: ink + LS Blue chip (one per view) · Secondary: outline + ink chip · Ghost: tertiary actions · Square corners always · Label in sentence case, verb first</p>
+  </div>
+
+  <div class="ds-sub"><h3>Labels, tags, links &amp; certifications</h3><span></span></div>
+  <div class="ds-demo">
+    <div class="ds-row"><span class="eyebrow">Manufacturing</span><span class="eyebrow eyebrow--group">Part of LAUGFS Holdings</span><span class="tag">Saline</span><span class="tag tag--blue tag--dot">NMRA · Registration ongoing</span><span class="tag tag--green tag--dot">In stock</span><a class="link" href="#">www.nmra.gov.lk</a></div>
+    <div class="ds-row" style="margin-top:var(--sp-5);gap:0"><span class="cert">WHO-cGMP</span><span class="cert" style="border-left:0">NMRA LICENSED</span><span class="cert" style="border-left:0">ISO 9001:2015 [TBC]</span><span class="cert" style="border-left:0">BP STANDARDS</span><span class="cert" style="border-left:0">BOI EPZ KOGGALA</span></div>
+  </div>
+
+  <div class="ds-sub"><h3>Stats</h3><span></span></div>
+  <div class="stats" style="border:var(--border)">
+    <div class="stat"><span class="t-label">Products</span><div><div class="stat__value">20<sup>+</sup></div><p class="t-small">IV solutions across saline, dextrose, electrolytes and critical care.</p></div></div>
+    <div class="stat"><span class="t-label">Capacity [TBC]</span><div><div class="stat__value">20M</div><p class="t-small">500 ml PP bags a year.</p></div></div>
+    <div class="stat"><span class="t-label">Technology</span><div><div class="stat__value">FFS</div><p class="t-small">Form-Fill-Seal, first in Sri Lanka.</p></div></div>
+    <div class="stat"><span class="t-label">Standard</span><div><div class="stat__value">cGMP</div><p class="t-small">WHO guidelines · NMRA regulated.</p></div></div>
+  </div>
+
+  <div class="ds-sub"><h3>Feature grid (hairline)</h3><span></span></div>
+  <div class="rule-grid" style="grid-template-columns:repeat(4,1fr)">
+    <a class="feature" href="#" style="text-decoration:none"><span class="t-h4">Manufacturing</span><div class="feature__art"><svg width="110" height="110"><use href="#art-lines"/></svg></div><p class="t-small">FFS technology, automation and controlled clean rooms in Koggala.</p><span class="link-arrow">Explore <svg width="16" height="16"><use href="#arrow"/></svg></span></a>
+    <a class="feature" href="#" style="text-decoration:none"><span class="t-h4">Quality &amp; Compliance</span><div class="feature__art"><svg width="110" height="110"><use href="#art-squares"/></svg></div><p class="t-small">WHO-GMP systems with checks from raw material to release.</p><span class="link-arrow">Our standards <svg width="16" height="16"><use href="#arrow"/></svg></span></a>
+    <a class="feature" href="#" style="text-decoration:none"><span class="t-h4">Products</span><div class="feature__art"><svg width="110" height="110"><use href="#art-bag"/></svg></div><p class="t-small">Saline, dextrose, electrolytes and critical care solutions.</p><span class="link-arrow">View range <svg width="16" height="16"><use href="#arrow"/></svg></span></a>
+    <a class="feature" href="#" style="text-decoration:none"><span class="t-h4">Sustainability</span><div class="feature__art" style="color:var(--c-green)"><svg width="110" height="110"><use href="#art-drop"/></svg></div><p class="t-small">Growing responsibly, with care for people and the environment.</p><span class="link-arrow">ESG <svg width="16" height="16"><use href="#arrow"/></svg></span></a>
+  </div>
+
+  <div class="ds-sub"><h3>Product &amp; news cards</h3><span></span></div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+    <a class="card" href="#"><div class="card__media"><div class="ph-art"><svg width="90" height="90"><use href="#art-bag"/></svg></div></div><div class="card__body"><span class="tag" style="align-self:flex-start">Saline</span><h3 class="t-h4" style="margin:0">Sodium Chloride IV Infusion BP 0.9% w/v</h3><p class="t-small">Fluid and electrolyte replacement.</p><div class="card__foot"><span class="t-label">100 · 250 · 500 ml</span><svg width="16" height="16"><use href="#arrow"/></svg></div></div></a>
+    <a class="card" href="#"><div class="card__media"><div class="ph-art"><svg width="90" height="90"><use href="#art-bag"/></svg></div></div><div class="card__body"><span class="tag" style="align-self:flex-start">Dextrose</span><h3 class="t-h4" style="margin:0">Glucose IV Infusion BP 5% w/v</h3><p class="t-small">Fluid and a source of energy.</p><div class="card__foot"><span class="t-label">500 ml</span><svg width="16" height="16"><use href="#arrow"/></svg></div></div></a>
+    <a class="card" href="#"><div class="card__media"><div class="ph-art" style="background:var(--c-grey-100)"><svg width="90" height="90"><use href="#art-squares"/></svg></div></div><div class="card__body"><span class="t-label">Corporate news · 12 Nov 2026</span><h3 class="t-h4" style="margin:0">Koggala facility completes first validation batch</h3><div class="card__foot"><span class="t-small">3 min read</span><svg width="16" height="16"><use href="#arrow"/></svg></div></div></a>
+    <a class="card" href="#"><div class="card__media"><div class="ph-art" style="background:var(--c-grey-100)"><svg width="90" height="90"><use href="#art-lines"/></svg></div></div><div class="card__body"><span class="t-label">Events · 02 Dec 2026</span><h3 class="t-h4" style="margin:0">Meet our team at the National Pharmacy Conference</h3><div class="card__foot"><span class="t-small">Colombo</span><svg width="16" height="16"><use href="#arrow"/></svg></div></div></a>
+  </div>
+
+  <div class="ds-sub"><h3>List rows</h3><span></span></div>
+  <div class="row-list">
+    <a class="row-item" href="#"><span class="row-item__icon"><svg width="24" height="24"><use href="#i-alert"/></svg></span><span class="row-item__title">Report a side effect</span><p class="t-small">For healthcare professionals, patients and distributors. Takes about 5 minutes.</p><span class="btn btn--secondary btn--sm"><span class="btn__label">Report</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></span></a>
+    <a class="row-item" href="#"><span class="row-item__icon"><svg width="24" height="24"><use href="#i-box"/></svg></span><span class="row-item__title">Report a product complaint</span><p class="t-small">Leaks, damaged packs, label problems or particles.</p><span class="btn btn--secondary btn--sm"><span class="btn__label">Report</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></span></a>
+    <a class="row-item" href="#"><span class="row-item__icon"><svg width="24" height="24"><use href="#i-chat"/></svg></span><span class="row-item__title">Medical information</span><p class="t-small">Ask our team about any of our products.</p><span class="btn btn--secondary btn--sm"><span class="btn__label">Ask</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></span></a>
+  </div>
+
+  <div class="ds-sub"><h3>Forms</h3><span></span></div>
+  <div class="grid">
+    <div class="ds-demo" style="grid-column:span 7;display:grid;gap:20px">
+      <div class="stepper"><div class="stepper__step is-done"><div class="stepper__bar"></div><span class="stepper__name">01 · Product ✓</span></div><div class="stepper__step is-current"><div class="stepper__bar"></div><span class="stepper__name">02 · What went wrong</span></div><div class="stepper__step"><div class="stepper__bar"></div><span class="stepper__name">03 · Your details</span></div></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <label class="field"><span class="field__label">Product <i>*</i></span><select class="select"><option>Sodium Chloride 0.9% w/v</option></select></label>
+        <label class="field"><span class="field__label">Batch number <i>*</i></span><input class="input" placeholder="e.g. B24-0912"><span class="field__hint">Printed on the bag label, next to the expiry date.</span></label>
+        <label class="field"><span class="field__label">Email <i>*</i></span><input class="input is-error" value="name@hospital"><span class="field__error"><svg width="14" height="14"><use href="#i-alert"/></svg>Enter a full email address, e.g. name@hospital.lk</span></label>
+        <label class="field"><span class="field__label">Organisation</span><input class="input" disabled value="Disabled"></label>
+      </div>
+      <label class="field"><span class="field__label">Tell us what you saw <i>*</i></span><textarea class="textarea" placeholder="Describe the problem and when you noticed it"></textarea></label>
+    </div>
+    <div class="ds-demo" style="grid-column:span 5;display:grid;gap:16px;align-content:start">
+      <span class="field__label">What is the problem? <i>*</i></span>
+      <div class="choice is-selected"><span class="check"><input type="radio" name="p" checked></span>Leaking</div>
+      <div class="choice"><span class="check"><input type="radio" name="p"></span>Damaged pack</div>
+      <span class="field__label">Was it given to a patient? <i>*</i></span>
+      <div class="segmented"><button aria-pressed="true">Yes</button><button aria-pressed="false">No</button></div>
+      <div class="upload"><svg width="24" height="24" style="color:var(--c-ink)"><use href="#i-upload"/></svg><b style="color:var(--c-ink)">Add photos</b>JPG or PNG, up to 5 files</div>
+      <label class="check"><input type="checkbox" checked>I agree to the Privacy Policy and the Product Complaint Policy.</label>
+      <a class="btn btn--primary btn--block" href="#"><span class="btn__label">Send report</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a>
+    </div>
+  </div>
+
+  <div class="ds-sub"><h3>Notices &amp; urgent banner</h3><span></span></div>
+  <div style="display:grid;gap:12px">
+    <div class="banner-urgent"><svg width="20" height="20"><use href="#i-alert"/></svg>In a medical emergency, contact your doctor or go to the nearest hospital immediately.</div>
+    <div class="notice notice--info"><svg width="20" height="20" style="flex:none"><use href="#i-shield"/></svg><div><b>For healthcare professionals</b>Indications and safety information are intended for healthcare professionals in Sri Lanka.</div></div>
+    <div class="notice notice--success"><svg width="20" height="20" style="flex:none"><use href="#i-shield"/></svg><div><b>Report received · PTC-0042</b>Our Quality team will contact you soon. Please keep the product.</div></div>
+  </div>
+
+  <div class="ds-sub"><h3>Navigation: breadcrumb, tabs, pagination</h3><span></span></div>
+  <div class="ds-demo" style="display:grid;gap:var(--sp-6)">
+    <nav class="breadcrumb"><a href="#">Home</a>/<a href="#">Products</a>/<a href="#">Saline</a>/<span aria-current="page">Sodium Chloride 0.9%</span></nav>
+    <div class="tabs" role="tablist"><button role="tab" aria-selected="true">Description</button><button role="tab">Composition</button><button role="tab">Indications</button><button role="tab">Storage</button><button role="tab">Safety information</button><button role="tab">Downloads</button></div>
+    <nav class="pagination"><a href="#">←</a><a href="#" aria-current="page">1</a><a href="#">2</a><a href="#">3</a><a href="#">→</a></nav>
+  </div>
+
+  <div class="ds-sub"><h3>Accordion &amp; table</h3><span></span></div>
+  <div class="grid">
+    <div class="accordion" style="grid-column:span 6">
+      <details open><summary>How should IV solutions be stored?<span class="pm"></span></summary><div class="t-small">Follow the storage conditions printed on the label and package insert for each product.</div></details>
+      <details><summary>What should I check before using an IV bag?<span class="pm"></span></summary><div class="t-small">Check the label, expiry date and container integrity, and that the solution is clear.</div></details>
+      <details><summary>How do I report a side effect?<span class="pm"></span></summary><div class="t-small">Use our ADR reporting form or call the pharmacovigilance hotline.</div></details>
+    </div>
+    <div style="grid-column:span 6">
+      <table class="table"><thead><tr><th>Product</th><th>Pack</th><th>Registration</th></tr></thead><tbody>
+        <tr><td>Sodium Chloride IV Infusion BP 0.9% w/v</td><td>500 ml</td><td><span class="tag tag--blue tag--dot">Ongoing</span></td></tr>
+        <tr><td>Glucose IV Infusion BP 5% w/v</td><td>500 ml</td><td><span class="tag tag--blue tag--dot">Ongoing</span></td></tr>
+        <tr><td>Ringer Lactate</td><td>500 ml</td><td><span class="tag">TBC</span></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- 10 A11Y -->
+<section class="ds-sec" id="a11y" style="border-bottom:0">
+  <div class="ds-head"><div class="ds-num">10 / ACCESSIBILITY</div><div><h2 class="t-h1">Built for every reader.</h2></div></div>
+  <div class="rule-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="feature" style="min-height:0"><span class="t-label">Contrast</span><p class="t-small" style="color:var(--c-ink)">Every text pair meets 4.5:1. LS Blue, LS Green and Yellow are fills only. Their deep versions carry text.</p></div>
+    <div class="feature" style="min-height:0"><span class="t-label">Focus</span><p class="t-small" style="color:var(--c-ink)">Every interactive element shows a 2px Blue Deep focus ring with a white offset. Never remove it.</p></div>
+    <div class="feature" style="min-height:0"><span class="t-label">Targets</span><p class="t-small" style="color:var(--c-ink)">Tap targets are at least 44×44px. Form fields are 48px tall on all devices.</p></div>
+    <div class="feature" style="min-height:0"><span class="t-label">Forms</span><p class="t-small" style="color:var(--c-ink)">Visible labels, never placeholder-only. Errors say how to fix the problem, not just that something is wrong.</p></div>
+    <div class="feature" style="min-height:0"><span class="t-label">Motion</span><p class="t-small" style="color:var(--c-ink)">All animation is turned off when the visitor's device has reduced motion enabled.</p></div>
+    <div class="feature" style="min-height:0"><span class="t-label">Colour alone</span><p class="t-small" style="color:var(--c-ink)">States always pair colour with an icon or text, for example ✓ Done or ⚠ Error.</p></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== Live quick access + footer ===== -->
+<section class="quick container" style="max-width:none;padding:0">
+  <a href="#"><span class="quick__icon"><svg width="22" height="22"><use href="#i-alert"/></svg></span><span class="t-h4">Report a side effect</span></a>
+  <a href="#"><span class="quick__icon"><svg width="22" height="22"><use href="#i-box"/></svg></span><span class="t-h4">Report a product complaint</span></a>
+  <a href="#"><span class="quick__icon"><svg width="22" height="22"><use href="#i-chat"/></svg></span><span class="t-h4">Medical information request</span></a>
+  <a href="#"><span class="quick__icon"><svg width="22" height="22"><use href="#i-doc"/></svg></span><span class="t-h4">Download centre</span></a>
+</section>
+<footer class="footer">
+  <div class="container">
+    <div class="footer__cols">
+      <div><div style="display:flex;align-items:center;gap:12px"><svg width="30" height="38"><use href="#mark"/></svg><span class="wordmark"><b>LAUGFS</b><span>Life Sciences</span></span></div><p class="t-small" style="margin:18px 0;max-width:30ch">Advancing healthcare through innovation. BOI EPZ, Koggala, Sri Lanka.</p><span class="endorse">A LAUGFS Holdings company</span></div>
+      <div><h4>For patients</h4><ul><li><a href="#">ADR reporting</a></li><li><a href="#">Product information</a></li><li><a href="#">Safety updates</a></li></ul></div>
+      <div><h4>For HCPs</h4><ul><li><a href="#">Medical information</a></li><li><a href="#">Product literature</a></li><li><a href="#">Scientific resources</a></li></ul></div>
+      <div><h4>For regulators</h4><ul><li><a href="#">Compliance</a></li><li><a href="#">Certifications</a></li><li><a href="#">Regulatory documents</a></li></ul></div>
+      <div><h4>Corporate</h4><ul><li><a href="#">About us</a></li><li><a href="#">Careers</a></li><li><a href="#">News</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><h4>Policies</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Cookies</a></li><li><a href="#">Pharmacovigilance</a></li><li><a href="#">Terms</a></li></ul></div>
+    </div>
+    <div class="footer__base"><span>© 2026 LAUGFS Life Sciences. All rights reserved.</span><span>Medical disclaimer · Accessibility · Sitemap</span></div>
+  </div>
+</footer>
+
+<script>
+  // demo: tab + segmented toggles
+  document.querySelectorAll('.tabs').forEach(t=>t.addEventListener('click',e=>{if(e.target.role!=='tab')return;t.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b===e.target))}));
+  document.querySelectorAll('.segmented').forEach(s=>s.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===e.target))}));
+  document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+</script>
+</body>
+</html>
