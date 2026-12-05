@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAUGFS Life Sciences – Low-fidelity Wireframes</title>
+<style>
+  :root{--ink:#111;--mid:#555;--line:#bbb;--soft:#e6e6e6;--bg:#f4f4f4;--w:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+  .doc{max-width:1320px;margin:0 auto;padding:40px 24px 80px}
+  .doc>header{margin-bottom:32px}
+  .doc>header h1{font-size:28px}
+  .doc>header p{color:var(--mid);max-width:760px;margin-top:6px}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .toc a{border:1px solid var(--ink);padding:4px 10px;border-radius:99px;color:var(--ink);text-decoration:none;font-size:13px}
+  section.page{margin:56px 0}
+  section.page>h2{font-size:20px;margin-bottom:4px}
+  section.page>.purpose{color:var(--mid);margin-bottom:14px;max-width:900px}
+  .frame{background:var(--w);border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+  .browser{height:28px;border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:6px;padding:0 10px}
+  .browser i{width:10px;height:10px;border:1.5px solid var(--ink);border-radius:50%}
+  .browser span{margin-left:12px;flex:1;height:14px;border:1.5px solid var(--line);border-radius:4px;font-size:10px;color:var(--mid);padding-left:6px;line-height:11px}
+  .in{padding:0 32px}
+  .row{display:flex;gap:20px}
+  .col{flex:1;min-width:0}
+  .grid{display:grid;gap:20px}
+  .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.g7{grid-template-columns:repeat(7,1fr)}
+  .sec{padding:36px 32px;border-bottom:1.5px dashed var(--line)}
+  .sec.alt{background:#fafafa}
+  .lbl{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);margin-bottom:8px;font-weight:600}
+  .h1{font-size:40px;font-weight:800;line-height:1.1}
+  .h2{font-size:26px;font-weight:800;line-height:1.15;margin-bottom:10px}
+  .h3{font-size:16px;font-weight:700;margin-bottom:6px}
+  .small{font-size:12px;color:var(--mid)}
+  .ln{height:8px;background:var(--soft);border-radius:4px;margin:7px 0}
+  .ln.w90{width:90%}.ln.w75{width:75%}.ln.w60{width:60%}.ln.w40{width:40%}
+  .ph{position:relative;border:1.5px solid var(--ink);background:
+      linear-gradient(to top right,transparent calc(50% - 1px),var(--line) 50%,transparent calc(50% + 1px)),
+      linear-gradient(to top left,transparent calc(50% - 1px),var(--line) 50%,transparent calc(50% + 1px));
+      min-height:80px;display:flex;align-items:center;justify-content:center}
+  .ph em{background:var(--w);font-style:normal;font-size:11px;color:var(--mid);padding:2px 6px;border:1px solid var(--line)}
+  .ico{width:36px;height:36px;border:1.5px solid var(--ink);border-radius:50%;margin-bottom:10px}
+  .box{border:1.5px solid var(--ink);border-radius:6px;padding:16px}
+  .box.soft{border-color:var(--line)}
+  .btn{display:inline-block;border:1.5px solid var(--ink);border-radius:4px;padding:8px 16px;font-size:13px;font-weight:600;background:var(--w)}
+  .btn.p{background:var(--ink);color:var(--w)}
+  .btn.s{padding:5px 10px;font-size:12px}
+  .link{text-decoration:underline;font-size:13px;font-weight:600}
+  .chip{display:inline-block;border:1px solid var(--ink);border-radius:99px;padding:2px 10px;font-size:11px;margin:0 4px 4px 0}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
+  .input{height:34px;border:1.5px solid var(--ink);border-radius:4px;padding:0 10px;display:flex;align-items:center;font-size:12px;color:var(--mid)}
+  .input.ta{height:72px;align-items:flex-start;padding-top:8px}
+  .opt{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:4px;padding:8px 10px;margin-bottom:6px;font-size:12px}
+  .opt b{width:14px;height:14px;border:1.5px solid var(--ink);border-radius:50%;flex:none}
+  .opt.on{border-color:var(--ink)} .opt.on b{background:var(--ink)}
+  .num{width:28px;height:28px;border:1.5px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;margin-bottom:8px}
+  .note{font-size:11px;border:1px dashed var(--mid);padding:4px 8px;color:var(--mid);display:inline-block;margin-top:8px}
+  /* header */
+  .util{display:flex;justify-content:space-between;font-size:11px;padding:6px 32px;border-bottom:1px solid var(--line)}
+  .util span{margin-left:14px;text-decoration:underline}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1.5px solid var(--ink)}
+  .logo{width:150px;height:32px;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+  .nav ul{display:flex;gap:20px;list-style:none;font-size:13px;font-weight:600}
+  .crumb{font-size:11px;color:var(--mid);padding:10px 32px;border-bottom:1px solid var(--soft)}
+  .qa{background:#ededed;padding:28px 32px;border-top:1.5px solid var(--ink)}
+  .qa .box{background:var(--w);text-align:left}
+  footer.ft{padding:28px 32px;border-top:1.5px solid var(--ink)}
+  footer.ft .h3{font-size:13px}
+  footer.ft .bottom{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:20px;padding-top:12px;font-size:11px;color:var(--mid)}
+  table.t{width:100%;border-collapse:collapse;font-size:12px}
+  table.t td,table.t th{border:1px solid var(--line);padding:8px;text-align:left}
+  table.t th{background:#f0f0f0}
+  .tabs{display:flex;border-bottom:1.5px solid var(--ink);margin-bottom:16px}
+  .tabs span{padding:8px 14px;font-size:12px;font-weight:600;border:1.5px solid transparent;border-bottom:0;margin-bottom:-1.5px}
+  .tabs span.on{border-color:var(--ink);background:var(--w)}
+  /* mobile */
+  .phones{display:flex;gap:24px;flex-wrap:wrap}
+  .phone{width:300px;background:var(--w);border:2px solid var(--ink);border-radius:28px;overflow:hidden;padding-bottom:12px}
+  .phone .notch{height:22px;display:flex;justify-content:center;align-items:center}
+  .phone .notch i{width:70px;height:8px;border-radius:8px;background:var(--ink)}
+  .phone .mnav{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1.5px solid var(--ink)}
+  .phone .mnav .logo{width:100px;height:24px;font-size:9px}
+  .burger{width:22px;height:14px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);position:relative}
+  .burger:after{content:"";position:absolute;left:0;right:0;top:4px;border-top:2px solid var(--ink)}
+  .phone .pad{padding:16px}
+  .prog{height:6px;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;margin:6px 0 16px}
+  .prog i{display:block;height:100%;background:var(--ink)}
+  .cap{font-size:12px;font-weight:700;text-align:center;margin-top:8px}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--mid);margin-top:14px}
+  .legend span{display:flex;align-items:center;gap:6px}
+</style>
+</head>
+<body>
+<div class="doc">
+<header>
+  <h1>LAUGFS Life Sciences — Low-fidelity Wireframes</h1>
+  <p>Structure and layout only: no colour, no imagery, no final copy. Grey bars are body text. Boxes with a cross are image or video placeholders. Built from the approved site map and project brief (main action: <b>Send a supply enquiry</b>).</p>
+  <nav class="toc">
+    <a href="#home">1 Home</a><a href="#home-m">2 Home (mobile)</a><a href="#mfg">3 Manufacturing</a><a href="#products">4 Product portfolio</a><a href="#pdp">5 Product page</a><a href="#ptc">6 Complaint portal (mobile)</a><a href="#adr">7 Report a side effect</a><a href="#contact">8 Contact &amp; enquiry</a>
+  </nav>
+  <div class="legend"><span><span class="btn s p">Button</span> Primary action</span><span><span class="btn s">Button</span> Secondary action</span><span><span class="ph" style="min-height:22px;width:40px"></span> Image / video</span><span><span class="note" style="margin:0">Note</span> Designer note</span></div>
+</header>
+
+<!-- reusable header markup repeated per page -->
+
+<!-- 1 HOME -->
+<section class="page" id="home">
+  <h2>1 · Home — desktop</h2>
+  <p class="purpose">Goal: build trust in under 10 seconds and route visitors to products, the facility or an enquiry. Reporting links stay visible at all times.</p>
+  <div class="frame">
+    <div class="browser"><i></i><i></i><i></i><span>laugfslifesciences.lk</span></div>
+    <div class="util"><div>For healthcare professionals</div><div><span>Report a Side Effect</span><span>Report a Complaint</span><span>Download Centre</span><span>⌕ Search</span></div></div>
+    <div class="nav"><div class="logo">LOGO</div><ul><li>About Us ▾</li><li>Manufacturing ▾</li><li>Products ▾</li><li>Quality &amp; Compliance ▾</li><li>Healthcare Professionals ▾</li><li>News</li><li>Careers</li></ul><span class="btn p">Contact Us</span></div>
+
+    <div class="sec row" style="align-items:center;gap:40px;padding-top:56px;padding-bottom:56px">
+      <div class="col">
+        <div class="lbl">WHO-cGMP compliant manufacturing</div>
+        <div class="h1">Advancing Healthcare Through Innovation</div>
+        <p style="margin:12px 0 20px;font-size:16px">Sri Lanka’s Trusted IV Solutions Manufacturer</p>
+        <span class="btn p">Explore Our Products</span> <span class="btn">Visit Our Facility</span>
+      </div>
+      <div class="col"><div class="ph" style="min-height:320px"><em>Hero video / FFS line footage</em></div></div>
+    </div>
+
+    <div class="sec alt">
+      <div class="grid g4" style="text-align:center">
+        <div><div class="h2" style="margin:0">20+</div><div class="small">IV products</div></div>
+        <div><div class="h2" style="margin:0">20M</div><div class="small">bags / year capacity [TBC]</div></div>
+        <div><div class="h2" style="margin:0">FFS</div><div class="small">First in Sri Lanka</div></div>
+        <div><div class="h2" style="margin:0">WHO-cGMP</div><div class="small">Koggala, BOI EPZ</div></div>
+      </div>
+    </div>
+
+    <div class="sec row" style="gap:40px">
+      <div class="col"><div class="lbl">Introduction</div><div class="h2">Made in Sri Lanka, made to help clinicians care with confidence</div></div>
+      <div class="col"><div class="ln"></div><div class="ln w90"></div><div class="ln"></div><div class="ln w60"></div><span class="link">About us →</span></div>
+    </div>
+
+    <div class="sec">
+      <div class="lbl">Key highlights</div>
+      <div class="grid g4">
+        <div class="box"><div class="ph" style="min-height:110px;margin-bottom:12px"></div><div class="h3">State-of-the-Art Facility</div><div class="ln"></div><div class="ln w75"></div><span class="link">Manufacturing →</span></div>
+        <div class="box"><div class="ph" style="min-height:110px;margin-bottom:12px"></div><div class="h3">Quality &amp; Compliance</div><div class="ln"></div><div class="ln w75"></div><span class="link">Our standards →</span></div>
+        <div class="box"><div class="ph" style="min-height:110px;margin-bottom:12px"></div><div class="h3">Product Portfolio</div><div class="ln"></div><div class="ln w75"></div><span class="link">View products →</span></div>
+        <div class="box"><div class="ph" style="min-height:110px;margin-bottom:12px"></div><div class="h3">Sustainability</div><div class="ln"></div><div class="ln w75"></div><span class="link">ESG →</span></div>
+      </div>
+    </div>
+
+    <div class="sec alt row" style="gap:40px;align-items:center">
+      <div class="col"><div class="ph" style="min-height:240px"><em>FFS process animation</em></div></div>
+      <div class="col"><div class="lbl">Technology</div><div class="h2">Form-Fill-Seal: formed, filled and sealed in one sterile step</div><div class="ln"></div><div class="ln w90"></div><div class="ln w75"></div>
+        <div class="row" style="margin:14px 0"><div class="col box soft"><div class="h3">Non-PVC PP bags</div><div class="ln"></div></div><div class="col box soft"><div class="h3">Eurocap two-port</div><div class="ln"></div></div></div>
+        <span class="btn">How we manufacture</span></div>
+    </div>
+
+    <div class="sec">
+      <div class="row" style="justify-content:space-between;align-items:end;margin-bottom:14px"><div><div class="lbl">Products</div><div class="h2" style="margin:0">Featured IV solutions</div></div><span class="link">All products →</span></div>
+      <div class="grid g4">
+        <div class="box"><div class="ph" style="min-height:120px;margin-bottom:10px"><em>Pack shot</em></div><span class="chip">Saline</span><div class="h3">Sodium Chloride 0.9% w/v</div><div class="small">500 ml · PP bag</div></div>
+        <div class="box"><div class="ph" style="min-height:120px;margin-bottom:10px"><em>Pack shot</em></div><span class="chip">Dextrose</span><div class="h3">Glucose 5% w/v</div><div class="small">500 ml · PP bag</div></div>
+        <div class="box"><div class="ph" style="min-height:120px;margin-bottom:10px"><em>Pack shot</em></div><span class="chip">Electrolyte</span><div class="h3">Ringer Lactate</div><div class="small">500 ml · PP bag</div></div>
+        <div class="box"><div class="ph" style="min-height:120px;margin-bottom:10px"><em>Pack shot</em></div><span class="chip">Critical care</span><div class="h3">Product name</div><div class="small">Pack size</div></div>
+      </div>
+    </div>
+
+    <div class="sec alt">
+      <div class="row" style="justify-content:space-between;align-items:end;margin-bottom:14px"><div><div class="lbl">News &amp; insights</div><div class="h2" style="margin:0">Latest from LAUGFS Life Sciences</div></div><span class="link">All news →</span></div>
+      <div class="grid g3">
+        <div><div class="ph" style="min-height:150px;margin-bottom:10px"></div><div class="small">Corporate News · Date</div><div class="h3">Article headline over two lines</div></div>
+        <div><div class="ph" style="min-height:150px;margin-bottom:10px"></div><div class="small">Events · Date</div><div class="h3">Article headline over two lines</div></div>
+        <div><div class="ph" style="min-height:150px;margin-bottom:10px"></div><div class="small">Press Release · Date</div><div class="h3">Article headline over two lines</div></div>
+      </div>
+    </div>
+
+    <div class="sec" style="text-align:center;padding:48px">
+      <div class="lbl">Main action</div>
+      <div class="h2">Supplying a hospital, pharmacy or distribution network?</div>
+      <p class="small" style="margin-bottom:16px">Talk to our team about supply, tenders and distribution.</p>
+      <span class="btn p">Send a Supply Enquiry</span>
+    </div>
+
+    <div class="qa">
+      <div class="lbl">Quick access</div>
+      <div class="grid g4">
+        <div class="box"><div class="ico"></div><div class="h3">Report a Side Effect (ADR)</div><span class="link">Report →</span></div>
+        <div class="box"><div class="ico"></div><div class="h3">Report a Product Complaint</div><span class="link">Report →</span></div>
+        <div class="box"><div class="ico"></div><div class="h3">Medical Information Request</div><span class="link">Request →</span></div>
+        <div class="box"><div class="ico"></div><div class="h3">Download Centre</div><span class="link">Browse →</span></div>
+      </div>
+    </div>
+
+    <footer class="ft">
+      <div class="grid" style="grid-template-columns:1.4fr repeat(5,1fr)">
+        <div><div class="logo" style="margin-bottom:10px">LOGO</div><div class="small">Advancing Healthcare Through Innovation</div><div class="ln w90"></div><div class="ln w60"></div><div class="small" style="margin-top:8px">in · f · ▶</div></div>
+        <div><div class="h3">For Patients</div><div class="small">ADR Reporting<br>Product Information<br>Safety Updates</div></div>
+        <div><div class="h3">For HCPs</div><div class="small">Medical Information<br>Product Literature<br>Scientific Resources</div></div>
+        <div><div class="h3">For Regulators</div><div class="small">Compliance<br>Certifications<br>Regulatory Documents</div></div>
+        <div><div class="h3">Corporate</div><div class="small">About Us<br>Careers<br>News<br>Contact</div></div>
+        <div><div class="h3">Policies</div><div class="small">Privacy · Cookies<br>Pharmacovigilance<br>Product Complaints<br>Terms</div></div>
+      </div>
+      <div class="bottom"><span>© LAUGFS Life Sciences. All rights reserved.</span><span>A LAUGFS Group company · Medical disclaimer · Accessibility</span></div>
+    </footer>
+  </div>
+</section>
+
+<!-- 2 HOME MOBILE -->
+<section class="page" id="home-m">
+  <h2>2 · Home — mobile</h2>
+  <p class="purpose">The same content stacked in one column. Reporting actions sit in the menu and a sticky bottom bar, so they are always one tap away.</p>
+  <div class="phones">
+    <div class="phone"><div class="notch"><i></i></div>
+      <div class="mnav"><div class="logo">LOGO</div><div class="burger"></div></div>
+      <div class="pad">
+        <div class="ph" style="min-height:170px;margin-bottom:14px"><em>Hero video</em></div>
+        <div class="lbl">WHO-cGMP compliant</div>
+        <div class="h2">Advancing Healthcare Through Innovation</div>
+        <p class="small" style="margin-bottom:12px">Sri Lanka’s Trusted IV Solutions Manufacturer</p>
+        <span class="btn p" style="display:block;text-align:center;margin-bottom:8px">Explore Our Products</span>
+        <span class="btn" style="display:block;text-align:center">Visit Our Facility</span>
+        <div class="grid g2" style="margin-top:18px;gap:10px;text-align:center">
+          <div class="box soft"><b>20+</b><div class="small">products</div></div><div class="box soft"><b>FFS</b><div class="small">technology</div></div>
+        </div>
+      </div>
+      <div class="cap">Above the fold</div>
+    </div>
+    <div class="phone"><div class="notch"><i></i></div>
+      <div class="mnav"><div class="logo">LOGO</div><b style="font-size:18px">✕</b></div>
+      <div class="pad">
+        <div class="input" style="margin-bottom:14px">⌕ Search products, documents…</div>
+        <div style="font-weight:700;line-height:2.3;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:8px">About Us ›<br>Manufacturing ›<br>Products ›<br>Quality &amp; Compliance ›<br>Healthcare Professionals ›<br>News<br>Careers</div>
+        <div class="lbl" style="margin-top:12px">Report &amp; support</div>
+        <div class="small" style="line-height:2">Report a Side Effect<br>Report a Complaint<br>Download Centre</div>
+        <span class="btn p" style="display:block;text-align:center;margin-top:12px">Contact Us</span>
+      </div>
+      <div class="cap">Open menu</div>
+    </div>
+    <div class="phone"><div class="notch"><i></i></div>
+      <div class="mnav"><div class="logo">LOGO</div><div class="burger"></div></div>
+      <div class="pad">
+        <div class="lbl">Key highlights</div>
+        <div class="box" style="margin-bottom:10px"><div class="ph" style="min-height:90px;margin-bottom:8px"></div><div class="h3">State-of-the-Art Facility</div><div class="ln"></div></div>
+        <div class="box" style="margin-bottom:10px"><div class="h3">Quality &amp; Compliance</div><div class="ln"></div></div>
+        <div class="box"><div class="h3">Product Portfolio</div><div class="ln"></div></div>
+      </div>
+      <div style="border-top:1.5px solid var(--ink);display:flex;margin-top:10px">
+        <div style="flex:1;text-align:center;padding:10px;font-size:11px;font-weight:700;border-right:1.5px solid var(--ink)">Report Side Effect</div>
+        <div style="flex:1;text-align:center;padding:10px;font-size:11px;font-weight:700">Report Complaint</div>
+      </div>
+      <div class="cap">Sticky report bar on scroll</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 MANUFACTURING -->
+<section class="page" id="mfg">
+  <h2>3 · Manufacturing — desktop</h2>
+  <p class="purpose">The showcase section. A visual, step-by-step story of how a bag of IV fluid is made, to prove capability to buyers and regulators.</p>
+  <div class="frame">
+    <div class="browser"><i></i><i></i><i></i><span>laugfslifesciences.lk/manufacturing</span></div>
+    <div class="nav"><div class="logo">LOGO</div><ul><li>About Us</li><li><u>Manufacturing</u></li><li>Products</li><li>Quality &amp; Compliance</li><li>Healthcare Professionals</li><li>News</li><li>Careers</li></ul><span class="btn p">Contact Us</span></div>
+    <div class="crumb">Home › Manufacturing</div>
+    <div class="sec" style="padding:0"><div class="ph" style="min-height:300px;border:0;border-bottom:1.5px solid var(--ink)"><em>Full-width facility video · page title overlaid: “Precision, sterility and scale”</em></div></div>
+    <div class="sec" style="padding:0 32px;border-bottom:1.5px solid var(--ink)"><div class="tabs" style="margin:0;border:0"><span class="on">Facility</span><span>Process</span><span>Technology</span><span>Capacity</span><span>Quality labs</span><span>R&amp;D</span></div></div>
+    <div class="sec row" style="gap:40px">
+      <div class="col"><div class="lbl">Koggala facility</div><div class="h2">Purpose-built for sterile IV solutions</div><div class="ln"></div><div class="ln w90"></div><div class="ln"></div><div class="ln w60"></div><span class="btn" style="margin-top:12px">▶ Take the facility tour</span></div>
+      <div class="col grid g2" style="gap:10px"><div class="ph" style="min-height:120px"></div><div class="ph" style="min-height:120px"></div><div class="ph" style="min-height:120px"></div><div class="ph" style="min-height:120px"></div></div>
+    </div>
+    <div class="sec alt">
+      <div class="lbl">Manufacturing process</div><div class="h2">From raw material to dispatch, in seven controlled steps</div>
+      <div class="grid g7" style="margin-top:18px;gap:10px">
+        <div><div class="num">1</div><div class="h3" style="font-size:13px">Raw material testing</div><div class="ln"></div></div>
+        <div><div class="num">2</div><div class="h3" style="font-size:13px">Water &amp; solution prep</div><div class="ln"></div></div>
+        <div><div class="num">3</div><div class="h3" style="font-size:13px">Form-Fill-Seal</div><div class="ln"></div></div>
+        <div><div class="num">4</div><div class="h3" style="font-size:13px">Sterilisation</div><div class="ln"></div></div>
+        <div><div class="num">5</div><div class="h3" style="font-size:13px">Inspection</div><div class="ln"></div></div>
+        <div><div class="num">6</div><div class="h3" style="font-size:13px">QC release</div><div class="ln"></div></div>
+        <div><div class="num">7</div><div class="h3" style="font-size:13px">Packing &amp; dispatch</div><div class="ln"></div></div>
+      </div>
+      <span class="note">Horizontal timeline; becomes a vertical list on mobile. Each step can expand to a photo.</span>
+    </div>
+    <div class="sec row" style="gap:40px">
+      <div class="col"><div class="lbl">Technology</div><div class="h2">Form-Fill-Seal (FFS)</div><div class="small" style="margin-bottom:8px">Introduced to Sri Lanka for the first time</div><div class="ln"></div><div class="ln w90"></div>
+        <div class="grid g2" style="margin-top:14px;gap:10px"><div class="box soft"><div class="h3">Automated forming</div><div class="ln"></div></div><div class="box soft"><div class="h3">Controlled filling</div><div class="ln"></div></div><div class="box soft"><div class="h3">Secure sealing</div><div class="ln"></div></div><div class="box soft"><div class="h3">Non-PVC packaging</div><div class="ln"></div></div></div></div>
+      <div class="col"><div class="ph" style="min-height:280px"><em>FFS diagram: form → fill → seal</em></div></div>
+    </div>
+    <div class="sec alt row" style="gap:40px">
+      <div class="col"><div class="ph" style="min-height:240px"><em>Eurocap two-port diagram, labelled</em></div></div>
+      <div class="col"><div class="lbl">Technology</div><div class="h2">Eurocap Multiport</div><div class="ln"></div><div class="ln w75"></div>
+        <div class="box soft" style="margin-top:10px"><b>① Infusion port</b> — connects the IV administration set</div>
+        <div class="box soft" style="margin-top:8px"><b>② Injection port</b> — adds compatible medicines</div></div>
+    </div>
+    <div class="sec">
+      <div class="grid g3">
+        <div class="box"><div class="lbl">Capacity</div><div class="h2" style="margin:0">20M</div><div class="small">500 ml bags / year [TBC]</div></div>
+        <div class="box"><div class="lbl">Fill volumes</div><div class="h2" style="margin:0">100 · 250 · 500</div><div class="small">ml</div></div>
+        <div class="box"><div class="lbl">Automation</div><div class="h3">Full batch traceability</div><div class="ln"></div></div>
+      </div>
+    </div>
+    <div class="sec alt" style="text-align:center"><div class="h2">See it for yourself</div><span class="btn p">Send a Supply Enquiry</span> <span class="btn">Arrange a facility visit</span></div>
+    <div class="qa"><div class="small">[Quick Access strip + Footer — same as Home]</div></div>
+  </div>
+</section>
+
+<!-- 4 PRODUCTS -->
+<section class="page" id="products">
+  <h2>4 · Product portfolio — desktop</h2>
+  <p class="purpose">Help a pharmacist or buyer find a product in a few seconds among 20+ items, using search plus filters.</p>
+  <div class="frame">
+    <div class="browser"><i></i><i></i><i></i><span>laugfslifesciences.lk/products</span></div>
+    <div class="nav"><div class="logo">LOGO</div><ul><li>About Us</li><li>Manufacturing</li><li><u>Products</u></li><li>Quality &amp; Compliance</li><li>Healthcare Professionals</li><li>News</li><li>Careers</li></ul><span class="btn p">Contact Us</span></div>
+    <div class="crumb">Home › Products</div>
+    <div class="sec"><div class="h1" style="font-size:32px">Product Portfolio</div><p class="small" style="margin:8px 0 16px">IV solutions made to dependable standards for hospitals, clinics and healthcare providers.</p>
+      <div class="row"><div class="input" style="flex:1">⌕ Search by product name or ingredient</div><span class="btn p">Search</span></div></div>
+    <div class="sec row" style="gap:28px;align-items:flex-start">
+      <div style="width:220px;flex:none">
+        <div class="h3">Filter</div>
+        <div class="lbl" style="margin-top:12px">Product type</div>
+        <div class="small" style="line-height:2">☐ Saline (4)<br>☐ Dextrose (5)<br>☐ Electrolytes (6)<br>☐ Ringer Lactate (2)<br>☐ Critical care (3)<br>☐ Other LVP</div>
+        <div class="lbl" style="margin-top:12px">Pack size</div>
+        <div class="small" style="line-height:2">☐ 100 ml<br>☐ 250 ml<br>☐ 500 ml</div>
+        <span class="link" style="display:block;margin-top:10px">Clear filters</span>
+      </div>
+      <div class="col">
+        <div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="small">Showing 20 products</span><span class="small">Sort: A–Z ▾ &nbsp; ▦ Grid / ☰ List</span></div>
+        <div class="grid g3">
+          <div class="box"><div class="ph" style="min-height:120px;margin-bottom:10px"><em>Pack shot</em></div><span class="chip">Saline</span><div class="h3">Sodium Chloride IV Infusion BP 0.9% w/v</div><div class="small">100 · 250 · 500 ml</div><span class="link">View product →</span></div>
+          <div class="box"><div class="ph" style="min-height:120px;margin-bottom:10px"><em>Pack shot</em></div><span class="chip">Dextrose</span><div class="h3">Glucose IV Infusion BP 5% w/v</div><div class="small">500 ml</div><span class="link">View product →</span></div>
+          <div class="box"><div class="ph" style="min-height:120px;margin-bottom:10px"><em>Pack shot</em></div><span class="chip">Electrolytes</span><div class="h3">Product name</div><div class="small">Pack sizes</div><span class="link">View product →</span></div>
+          <div class="box"><div class="ph" style="min-height:120px;margin-bottom:10px"><em>Pack shot</em></div><span class="chip">Ringer Lactate</span><div class="h3">Product name</div><div class="small">Pack sizes</div><span class="link">View product →</span></div>
+          <div class="box"><div class="ph" style="min-height:120px;margin-bottom:10px"><em>Pack shot</em></div><span class="chip">Critical care</span><div class="h3">Product name</div><div class="small">Pack sizes</div><span class="link">View product →</span></div>
+          <div class="box"><div class="ph" style="min-height:120px;margin-bottom:10px"><em>Pack shot</em></div><span class="chip">Other LVP</span><div class="h3">Product name</div><div class="small">Pack sizes</div><span class="link">View product →</span></div>
+        </div>
+        <div style="text-align:center;margin-top:18px"><span class="btn">Load more</span></div>
+        <span class="note">Empty state: “No products match. Try another name or clear filters.”</span>
+      </div>
+    </div>
+    <div class="sec alt row" style="align-items:center;justify-content:space-between"><div><div class="h3">Can’t find what you need?</div><div class="small">Ask about availability, pack sizes or supply.</div></div><span class="btn p">Send a Supply Enquiry</span></div>
+  </div>
+</section>
+
+<!-- 5 PDP -->
+<section class="page" id="pdp">
+  <h2>5 · Individual product page — desktop</h2>
+  <p class="purpose">One template for every product. Key facts above the fold; detailed clinical information behind the healthcare professional check.</p>
+  <div class="frame">
+    <div class="browser"><i></i><i></i><i></i><span>laugfslifesciences.lk/products/sodium-chloride-0-9</span></div>
+    <div class="nav"><div class="logo">LOGO</div><ul><li>About Us</li><li>Manufacturing</li><li><u>Products</u></li><li>Quality &amp; Compliance</li><li>Healthcare Professionals</li><li>News</li><li>Careers</li></ul><span class="btn p">Contact Us</span></div>
+    <div class="crumb">Home › Products › Saline › Sodium Chloride 0.9% w/v</div>
+    <div class="sec row" style="gap:40px">
+      <div class="col"><div class="ph" style="min-height:300px"><em>Product pack shot</em></div><div class="grid g4" style="margin-top:10px;gap:8px"><div class="ph" style="min-height:50px"></div><div class="ph" style="min-height:50px"></div><div class="ph" style="min-height:50px"></div><div class="ph" style="min-height:50px"></div></div></div>
+      <div class="col">
+        <span class="chip">Saline</span><span class="chip">NMRA: registration ongoing</span>
+        <div class="h1" style="font-size:30px;margin:8px 0">Sodium Chloride Intravenous Infusion BP 0.9% w/v</div>
+        <div class="ln"></div><div class="ln w75"></div>
+        <table class="t" style="margin:14px 0"><tr><th>Pack sizes</th><td>100 ml · 250 ml · 500 ml</td></tr><tr><th>Container</th><td>Non-PVC PP bag, Eurocap two-port</td></tr><tr><th>Storage</th><td>As printed on label</td></tr><tr><th>Shelf life</th><td>[TBC]</td></tr></table>
+        <span class="btn p">Send a Supply Enquiry</span> <span class="btn">⤓ Package insert (PDF)</span>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="tabs"><span class="on">Description</span><span>Composition</span><span>Indications 🔒</span><span>Storage</span><span>Safety information 🔒</span><span>Downloads</span></div>
+      <div class="row" style="gap:40px"><div class="col"><div class="ln"></div><div class="ln w90"></div><div class="ln"></div><div class="ln w75"></div><div class="ln w60"></div></div>
+        <div class="col box"><div class="h3">🔒 For healthcare professionals</div><div class="small">Indications and safety information are for healthcare professionals only.</div><span class="btn s" style="margin-top:10px">I am a healthcare professional</span></div></div>
+      <span class="note">Tabs become stacked accordions on mobile.</span>
+    </div>
+    <div class="sec alt row" style="gap:20px">
+      <div class="col box" style="background:#fff"><div class="h3">Had a side effect after using this product?</div><span class="link">Report a side effect →</span></div>
+      <div class="col box" style="background:#fff"><div class="h3">Problem with a pack, label or leak?</div><span class="link">Report a product complaint →</span></div>
+    </div>
+    <div class="sec"><div class="h3">Related products</div><div class="grid g4" style="margin-top:10px"><div class="box soft"><div class="ph" style="min-height:70px"></div><div class="small">Product</div></div><div class="box soft"><div class="ph" style="min-height:70px"></div><div class="small">Product</div></div><div class="box soft"><div class="ph" style="min-height:70px"></div><div class="small">Product</div></div><div class="box soft"><div class="ph" style="min-height:70px"></div><div class="small">Product</div></div></div></div>
+  </div>
+</section>
+
+<!-- 6 PTC -->
+<section class="page" id="ptc">
+  <h2>6 · Report a Product Complaint — mobile portal</h2>
+  <p class="purpose">Mobile first, one step per screen, progress bar, large tap targets. If someone was harmed, the person is pointed to the side-effect form.</p>
+  <div class="phones">
+    <div class="phone"><div class="notch"><i></i></div>
+      <div class="mnav"><div class="logo">LOGO</div><span class="small">✕ Exit</span></div>
+      <div class="pad">
+        <div class="small">Step 1 of 3 · The product</div><div class="prog"><i style="width:33%"></i></div>
+        <div class="field"><label>Which product? *</label><div class="input">Select a product ▾</div></div>
+        <div class="field"><label>Batch number (on the label) *</label><div class="input">e.g. B24-0912</div><div class="small" style="margin-top:4px">ⓘ Where do I find this?</div></div>
+        <div class="field"><label>Expiry date (on the label) *</label><div class="input">DD / MM / YYYY 📅</div></div>
+        <span class="btn p" style="display:block;text-align:center;margin-top:16px">Next</span>
+      </div><div class="cap">Step 1</div>
+    </div>
+    <div class="phone"><div class="notch"><i></i></div>
+      <div class="mnav"><div class="logo">LOGO</div><span class="small">✕ Exit</span></div>
+      <div class="pad">
+        <div class="small">Step 2 of 3 · What went wrong?</div><div class="prog"><i style="width:66%"></i></div>
+        <label class="small" style="font-weight:700">What is the problem? *</label>
+        <div class="opt on" style="margin-top:6px"><b></b>Leaking</div><div class="opt"><b></b>Damaged pack</div><div class="opt"><b></b>Label problem</div><div class="opt"><b></b>Particles or colour change</div><div class="opt"><b></b>Other…</div>
+        <div class="field" style="margin-top:8px"><label>Tell us what you saw *</label><div class="input ta">…</div></div>
+        <div class="field"><label>Add photos (up to 5)</label><div class="input" style="justify-content:center;border-style:dashed">＋ Upload</div></div>
+        <div class="field"><label>Was it given to a patient? *</label><div class="row" style="gap:8px"><span class="btn s p" style="flex:1;text-align:center">Yes</span><span class="btn s" style="flex:1;text-align:center">No</span></div></div>
+        <div class="field"><label>Was anyone harmed? *</label><div class="row" style="gap:8px"><span class="btn s p" style="flex:1;text-align:center">Yes</span><span class="btn s" style="flex:1;text-align:center">No</span></div></div>
+        <div class="box" style="font-size:12px">⚠ Please also tell us about the side effect. <span class="link">Report a side effect →</span></div>
+        <div class="row" style="margin-top:12px;gap:8px"><span class="btn" style="flex:1;text-align:center">Back</span><span class="btn p" style="flex:1;text-align:center">Next</span></div>
+      </div><div class="cap">Step 2 · conditional questions shown</div>
+    </div>
+    <div class="phone"><div class="notch"><i></i></div>
+      <div class="mnav"><div class="logo">LOGO</div><span class="small">✕ Exit</span></div>
+      <div class="pad">
+        <div class="small">Step 3 of 3 · Your details</div><div class="prog"><i style="width:100%"></i></div>
+        <div class="field"><label>Your name *</label><div class="input"></div></div>
+        <div class="field"><label>Phone or email *</label><div class="input"></div></div>
+        <div class="field"><label>Hospital or organisation</label><div class="input"></div></div>
+        <div class="field"><label>Do you still have the product? *</label><div class="row" style="gap:8px"><span class="btn s" style="flex:1;text-align:center">Yes</span><span class="btn s" style="flex:1;text-align:center">No</span></div></div>
+        <div class="small" style="display:flex;gap:8px;margin:10px 0"><span style="width:14px;height:14px;border:1.5px solid var(--ink);flex:none"></span>I agree to the Privacy Policy and Product Complaint Policy *</div>
+        <div class="row" style="gap:8px"><span class="btn" style="flex:1;text-align:center">Back</span><span class="btn p" style="flex:1;text-align:center">Send report</span></div>
+      </div><div class="cap">Step 3</div>
+    </div>
+    <div class="phone"><div class="notch"><i></i></div>
+      <div class="mnav"><div class="logo">LOGO</div><span></span></div>
+      <div class="pad" style="text-align:center;padding-top:40px">
+        <div class="ico" style="width:56px;height:56px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:24px">✓</div>
+        <div class="h2">Thank you! We have received your report.</div>
+        <div class="box" style="margin:14px 0"><div class="small">Your reference number</div><div class="h2" style="margin:0">PTC-0042</div></div>
+        <p class="small">Our Quality team will contact you soon. Please keep the product until we do. A copy has been emailed to you.</p>
+        <span class="btn" style="display:block;margin-top:16px">Back to home</span>
+      </div><div class="cap">Confirmation</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 ADR -->
+<section class="page" id="adr">
+  <h2>7 · Report a Side Effect (ADR) — desktop</h2>
+  <p class="purpose">Calm, reassuring page. Who is reporting is chosen first, because healthcare professionals, patients and distributors are asked slightly different questions.</p>
+  <div class="frame">
+    <div class="browser"><i></i><i></i><i></i><span>laugfslifesciences.lk/drug-safety/report-a-side-effect</span></div>
+    <div class="nav"><div class="logo">LOGO</div><ul><li>About Us</li><li>Manufacturing</li><li>Products</li><li>Quality &amp; Compliance</li><li>Healthcare Professionals</li><li>News</li><li>Careers</li></ul><span class="btn p">Contact Us</span></div>
+    <div class="crumb">Home › Drug Safety › Report a Side Effect</div>
+    <div class="sec" style="border-bottom:1.5px solid var(--ink);padding:12px 32px;font-size:12px;font-weight:600">⚠ In a medical emergency, contact your doctor or go to the nearest hospital immediately.</div>
+    <div class="sec row" style="gap:40px;align-items:flex-start">
+      <div class="col" style="flex:1.4">
+        <div class="h1" style="font-size:30px">Report a Side Effect</div><p class="small" style="margin:8px 0 18px">Please report even if you are not sure the product caused it.</p>
+        <div class="lbl">I am reporting as a…</div>
+        <div class="grid g3" style="margin-bottom:18px"><div class="box" style="text-align:center"><div class="ico" style="margin:0 auto 8px"></div><b>Healthcare professional</b></div><div class="box soft" style="text-align:center"><div class="ico" style="margin:0 auto 8px"></div><b>Patient or carer</b></div><div class="box soft" style="text-align:center"><div class="ico" style="margin:0 auto 8px"></div><b>Distributor</b></div></div>
+        <div class="box soft"><div class="small">Form opens here: reporter · patient initials/age/sex · product &amp; batch · what happened &amp; when</div><span class="btn p" style="margin-top:12px">Start report</span></div>
+      </div>
+      <div class="col">
+        <div class="box"><div class="h3">Other ways to report</div><div class="small" style="line-height:2">☎ Hotline [number] ([hours])<br>☎ After hours [24-hour number]<br>✉ [pharmacovigilance email]<br>⤓ ADR Reporting Form (PDF)<br>↗ Report directly to NMRA</div></div>
+        <div class="box soft" style="margin-top:12px"><div class="h3">What happens next</div><div class="ln"></div><div class="ln w75"></div></div>
+        <div class="box soft" style="margin-top:12px"><div class="h3">Your privacy</div><div class="ln"></div><div class="ln w60"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 CONTACT -->
+<section class="page" id="contact">
+  <h2>8 · Contact &amp; supply enquiry — desktop</h2>
+  <p class="purpose">The main action lands here. The enquiry type steers the message to the right team; safety reports are signposted so they don’t end up in a general inbox.</p>
+  <div class="frame">
+    <div class="browser"><i></i><i></i><i></i><span>laugfslifesciences.lk/contact</span></div>
+    <div class="nav"><div class="logo">LOGO</div><ul><li>About Us</li><li>Manufacturing</li><li>Products</li><li>Quality &amp; Compliance</li><li>Healthcare Professionals</li><li>News</li><li>Careers</li></ul><span class="btn p">Contact Us</span></div>
+    <div class="crumb">Home › Contact Us</div>
+    <div class="sec row" style="gap:40px;align-items:flex-start">
+      <div class="col" style="flex:1.3">
+        <div class="h1" style="font-size:30px">Get in touch</div><p class="small" style="margin:8px 0 18px">We reply to supply enquiries within [2 working days].</p>
+        <div class="field"><label>Enquiry type *</label><div class="input">Supply &amp; tenders ▾ &nbsp;(General · Distributor &amp; export · Media · Careers)</div></div>
+        <div class="row"><div class="col field"><label>Name *</label><div class="input"></div></div><div class="col field"><label>Organisation *</label><div class="input"></div></div></div>
+        <div class="row"><div class="col field"><label>Email *</label><div class="input"></div></div><div class="col field"><label>Phone</label><div class="input"></div></div></div>
+        <div class="field"><label>Products of interest</label><div class="input">Select products ▾</div></div>
+        <div class="field"><label>Message *</label><div class="input ta"></div></div>
+        <span class="btn p">Send Enquiry</span>
+      </div>
+      <div class="col">
+        <div class="box" style="margin-bottom:12px"><div class="h3">Manufacturing facility</div><div class="small">BOI EPZ, Koggala · [address] · [phone]</div></div>
+        <div class="box" style="margin-bottom:12px"><div class="h3">Corporate office</div><div class="small">[address] · [phone] · [email]</div></div>
+        <div class="box soft"><div class="h3">Need to report a problem?</div><div class="small" style="line-height:2">Side effect → <u>ADR form</u> · [PV hotline]<br>Product complaint → <u>PTC portal</u> · [PTC hotline]<br>Medical information → <u>Request form</u></div></div>
+      </div>
+    </div>
+    <div class="sec" style="padding:0"><div class="ph" style="min-height:220px;border:0"><em>Location map (Koggala facility + corporate office)</em></div></div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
