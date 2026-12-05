@@ -1,0 +1,65 @@
+title: Healthcare Professionals
+desc: Medical information, product resources and answers to common questions for healthcare professionals in Sri Lanka.
+page: hcp
+
+<section class="page-hero">
+  <div class="hero__bar"></div>
+  <div class="wrap page-hero__in">
+    <div>[[crumb Home|index.html;Healthcare professionals]]<span class="eyebrow">For healthcare professionals</span><h1 class="t-h1" style="margin-top:16px">Medical information when you need it.</h1></div>
+    <div><p class="t-lead">Accurate, balanced information about our IV solutions for doctors, pharmacists, nurses and procurement teams.</p>
+    <div class="notice notice--info" style="margin-top:24px"><svg width="20" height="20" style="flex:none"><use href="#i-shield"/></svg><div><b>Intended for healthcare professionals in Sri Lanka.</b>Some product information is shown only after you confirm you are a healthcare professional.</div></div></div>
+  </div>
+</section>
+
+<section class="section" id="medinfo">
+  <div class="wrap split split--top">
+    <div class="reveal">
+      <span class="eyebrow">Medical information centre</span><h2 class="t-h1" style="margin:16px 0 20px">Ask our medical team.</h2>
+      <div class="prose"><p>Our medical information team answers questions about the use, composition, compatibility, storage and stability of our products. We aim to reply within 2 working days. [[tbc]]</p></div>
+      <div class="kv side-card" style="margin-top:24px"><div><span>Phone</span>+94 [number] [[tbc]]</div><div><span>Email</span>medinfo@laugfslifesciences.lk [[tbc]]</div><div><span>Hours</span>Mon–Fri, 8.30am–5.00pm [[tbc]]</div></div>
+      <p class="t-small" style="margin-top:20px">To report a side effect, use the <a class="link" href="drug-safety.html#report">side effect form</a>. To report a product quality problem, use the <a class="link" href="report-complaint.html">complaint form</a>.</p>
+    </div>
+    <form class="flow__card reveal" id="request" data-demo novalidate aria-label="Medical information request">
+      <div data-hide-on-ok style="display:grid;gap:22px">
+        <h3 class="t-h3">Medical information request</h3>
+        <div class="two">
+          <label class="field"><span class="field__label">Name <i>*</i></span><input class="input" required autocomplete="name" data-err="Enter your name."></label>
+          <label class="field"><span class="field__label">Profession <i>*</i></span><select class="select" required data-err="Choose your profession."><option value="">Choose</option><option>Doctor</option><option>Pharmacist</option><option>Nurse</option><option>Procurement</option><option>Other healthcare professional</option></select></label>
+        </div>
+        <div class="two">
+          <label class="field"><span class="field__label">Hospital or organisation</span><input class="input" autocomplete="organization"></label>
+          <label class="field"><span class="field__label">Email <i>*</i></span><input class="input" type="email" required autocomplete="email" data-err="Enter an email address, e.g. name@hospital.lk"></label>
+        </div>
+        <label class="field"><span class="field__label">Product</span><select class="select"><option>Sodium Chloride 0.9% w/v</option><option>Glucose 5% w/v</option><option>General question</option></select></label>
+        <label class="field"><span class="field__label">Your question <i>*</i></span><textarea class="textarea" required data-err="Enter your question."></textarea></label>
+        <label class="check"><input type="checkbox" required data-err="Please confirm to continue.">I confirm I am a healthcare professional and agree to my details being used to answer this request.</label>
+        <div>[[btn Send request|submit]]</div>
+      </div>
+      <div class="success" data-ok hidden tabindex="-1"><svg width="40" height="40" style="color:var(--c-green-deep)"><use href="#i-check"/></svg><h3 class="t-h3">Thank you. Your request has been received.</h3><p class="t-small">Prototype only: nothing was sent.</p></div>
+    </form>
+  </div>
+</section>
+
+<section class="section section--surface" id="resources">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">Resources</span><h2 class="t-h1" style="margin-top:16px">Product resources.</h2></div><p class="t-lead">Approved documents for our products. More will be added as products are registered.</p></div>
+    <div class="cards-3">
+      <a class="side-card reveal" href="downloads.html#product" style="background:#fff;text-decoration:none"><svg width="28" height="28" style="color:var(--c-blue-deep)"><use href="#i-doc"/></svg><h3 class="t-h4">Package inserts</h3><p class="t-small">Approved prescribing information for each product.</p><span class="link-arrow">Download Centre <svg width="16" height="16"><use href="#arrow"/></svg></span></a>
+      <a class="side-card reveal" href="products.html" style="background:#fff;text-decoration:none"><svg width="28" height="28" style="color:var(--c-blue-deep)"><use href="#i-bag"/></svg><h3 class="t-h4">Product catalogue</h3><p class="t-small">Composition, pack sizes and storage for every product.</p><span class="link-arrow">View products <svg width="16" height="16"><use href="#arrow"/></svg></span></a>
+      <div class="side-card reveal" style="background:#fff"><svg width="28" height="28" style="color:var(--c-blue-deep)"><use href="#i-flask"/></svg><h3 class="t-h4">Scientific publications</h3><p class="t-small">Clinical and technical literature on IV therapy and non-PVC packaging.</p>[[tbc Coming soon]]</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap split split--top">
+    <div class="reveal"><span class="eyebrow">FAQ</span><h2 class="t-h1" style="margin:16px 0 20px">Common questions.</h2><p class="t-small">Can’t find your answer? <a class="link" href="#request">Ask our medical team</a>.</p></div>
+    <div class="accordion reveal">
+      <details open><summary>Why are your IV bags made from non-PVC polypropylene?<span class="pm"></span></summary><div class="t-small">Polypropylene contains no plasticisers such as DEHP, so nothing leaches into the solution. It is also chemically stable, collapsible for closed-system infusion, and easier to dispose of responsibly.</div></details>
+      <details><summary>What is the Eurocap closure?<span class="pm"></span></summary><div class="t-small">Eurocap is a two-port closure: one port for the infusion set and one for adding medicines. Each port is sealed until first use.</div></details>
+      <details><summary>Are your products registered with the NMRA?<span class="pm"></span></summary><div class="t-small">Registration of Sodium Chloride 0.9% w/v and Glucose 5% w/v with the National Medicines Regulatory Authority is ongoing. Check the current status on the <a class="link" href="https://www.nmra.gov.lk">NMRA website</a>.</div></details>
+      <details><summary>How should the products be stored?<span class="pm"></span></summary><div class="t-small">Store as shown on the label and package insert. Before use, check the expiry date, that the bag is intact and that the solution is clear. [[tbc]]</div></details>
+      <details><summary>How do I order or join a tender?<span class="pm"></span></summary><div class="t-small">Send a <a class="link" href="contact.html">supply enquiry</a> and our sales team will contact you.</div></details>
+    </div>
+  </div>
+</section>

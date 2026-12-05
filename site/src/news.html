@@ -1,0 +1,49 @@
+title: News &amp; Media
+desc: Corporate news, industry updates, press releases, awards and events from LAUGFS Life Sciences.
+page: news
+
+<section class="page-hero">
+  <div class="hero__bar"></div>
+  <div class="wrap page-hero__in">
+    <div>[[crumb Home|index.html;News]]<span class="eyebrow">News &amp; media</span><h1 class="t-h1" style="margin-top:16px">Latest from LAUGFS Life Sciences.</h1></div>
+    <p class="t-lead">Company news, industry updates and events. Media enquiries: media@laugfslifesciences.lk [[tbc]]</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:clamp(32px,5vw,56px)">
+  <div class="wrap">
+    <div class="notice notice--warning" style="margin-bottom:28px"><svg width="20" height="20" style="flex:none"><use href="#i-alert"/></svg><div><b>Review build</b>The articles below are samples that show the layout. Replace them with real news before launch.</div></div>
+    <a class="news-feature reveal" href="#">
+      [[media grid|Koggala facility]]
+      <div class="news-feature__body"><div style="display:flex;gap:8px"><span class="tag tag--blue">Corporate news</span><span class="tbc" style="margin:0">Sample</span></div>
+        <h2 class="t-h2">LAUGFS Life Sciences opens IV fluid facility at Koggala</h2>
+        <p class="t-small">Sri Lanka’s new Form-Fill-Seal plant will make IV solutions in non-PVC polypropylene bags, to WHO-cGMP standards.</p>
+        <span class="t-label">Date TBC · 3 min read</span></div>
+    </a>
+    <div class="chips" role="group" aria-label="Filter news" id="chips" style="margin:48px 0 28px">
+      <button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="Corporate news">Corporate news</button><button type="button" aria-pressed="false" data-f="Industry updates">Industry updates</button><button type="button" aria-pressed="false" data-f="Press releases">Press releases</button><button type="button" aria-pressed="false" data-f="Awards &amp; recognition">Awards &amp; recognition</button><button type="button" aria-pressed="false" data-f="Events">Events</button>
+    </div>
+    <div class="cards-3" id="list"></div>
+    <div class="empty" id="empty" hidden><p class="t-h4">No articles in this category yet.</p><p class="t-small">Please check back soon.</p></div>
+  </div>
+</section>
+<!--scripts-->
+<script>
+{
+  const { esc } = window.LS;
+  const items = [
+    ['Corporate news', 'grid', 'Our first products enter NMRA registration'],
+    ['Industry updates', 'bag', 'Why hospitals are moving to non-PVC IV bags'],
+    ['Press releases', 'lines', 'LAUGFS Holdings expands into pharmaceutical manufacturing'],
+    ['Events', 'people', 'Meet our team at a healthcare exhibition'],
+    ['Awards & recognition', 'squares', 'Recognition for investment in local manufacturing'],
+    ['Industry updates', 'drop', 'Reducing Sri Lanka’s reliance on imported IV fluids'],
+  ];
+  const list = document.getElementById('list'), chips = document.getElementById('chips'), empty = document.getElementById('empty');
+  const render = f => { const l = items.filter(x => f === 'all' || x[0] === f);
+    list.innerHTML = l.map(([c, a, t]) => `<a class="card" href="#"><div class="card__media"><div class="card__art"><svg width="72" height="72"><use href="#art-${a}"/></svg></div></div><div class="card__body"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">${esc(c)}</span><span class="tbc" style="margin:0">Sample</span></div><h3 class="t-h4" style="margin:0">${esc(t)}</h3><div class="card__foot"><span class="t-label">Date TBC</span><svg width="16" height="16"><use href="#arrow"/></svg></div></div></a>`).join('');
+    empty.hidden = l.length > 0; };
+  chips.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; chips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(b.dataset.f); });
+  render('all');
+}
+</script>

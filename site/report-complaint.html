@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a Product Complaint | LAUGFS Life Sciences</title>
+<meta name="description" content="Report a quality problem with a LAUGFS Life Sciences product: leaks, damaged packs, label problems, particles or suspected counterfeits. Get a PTC reference number.">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="report-complaint">
+<main id="main">
+<section class="page-hero">
+  <div class="hero__bar"></div>
+  <div class="wrap page-hero__in">
+    <div><nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="quality.html">Quality</a><span>/</span><span aria-current="page">Report a product complaint</span></nav><span class="eyebrow">Product technical complaint</span><h1 class="t-h1" style="margin-top:16px">Report a problem with a product.</h1></div>
+    <p class="t-lead">Leaking bag, damaged pack, wrong label or something in the solution? Tell us in three short steps. Keep the product and packaging if you can.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:clamp(32px,5vw,64px)">
+  <div class="wrap">
+    <form class="flow" id="ptc" novalidate aria-label="Product complaint">
+      <div class="stepper" id="stepper" aria-label="Progress">
+        <div class="stepper__step is-current"><span class="stepper__bar"></span><span class="stepper__name">1 · Product</span></div>
+        <div class="stepper__step"><span class="stepper__bar"></span><span class="stepper__name">2 · Problem</span></div>
+        <div class="stepper__step"><span class="stepper__bar"></span><span class="stepper__name">3 · Your details</span></div>
+      </div>
+      <p class="t-small" id="step-status" aria-live="polite" style="margin:16px 0">Step 1 of 3</p>
+
+      <div class="flow__card">
+        <div class="flow__step" data-step="1" style="display:grid;gap:22px">
+          <h2 class="t-h3">Which product?</h2>
+          <div class="field"><span class="field__label">Product <i>*</i></span>
+            <div style="display:grid;gap:10px" data-choices>
+              <label class="choice"><input type="radio" name="product" value="NaCl 0.9%" required data-err="Choose the product.">Sodium Chloride Intravenous Infusion BP 0.9% w/v</label>
+              <label class="choice"><input type="radio" name="product" value="Glucose 5%">Glucose Intravenous Infusion BP 5% w/v</label>
+              <label class="choice"><input type="radio" name="product" value="Not sure">Not sure</label>
+            </div>
+          </div>
+          <div class="two">
+            <label class="field"><span class="field__label">Batch number <i>*</i></span><input class="input" name="batch" required data-err="Enter the batch number, or “unknown”."><span class="field__hint">Printed on the bag label, e.g. B240123</span></label>
+            <label class="field"><span class="field__label">Expiry date</span><input class="input" type="month" name="expiry"></label>
+          </div>
+        </div>
+
+        <div class="flow__step" data-step="2" hidden style="display:grid;gap:22px">
+          <h2 class="t-h3">What is the problem?</h2>
+          <div class="field"><span class="field__label">Type of problem <i>*</i></span>
+            <div class="two" style="gap:10px" data-choices>
+              <label class="choice"><input type="radio" name="type" required data-err="Choose the type of problem.">Leaking</label>
+              <label class="choice"><input type="radio" name="type">Damaged pack</label>
+              <label class="choice"><input type="radio" name="type">Label problem</label>
+              <label class="choice"><input type="radio" name="type">Particles or colour change</label>
+              <label class="choice"><input type="radio" name="type">Looks fake</label>
+              <label class="choice"><input type="radio" name="type">Did not work</label>
+              <label class="choice"><input type="radio" name="type">Other</label>
+            </div>
+          </div>
+          <label class="field"><span class="field__label">Describe the problem <i>*</i></span><textarea class="textarea" required data-err="Tell us what you found."></textarea></label>
+          <div class="field"><span class="field__label">Photos</span>
+            <label class="upload" style="cursor:pointer"><svg width="24" height="24"><use href="#i-upload"/></svg><b style="color:var(--c-ink)">Add photos</b>Up to 5 images, 10 MB each. A photo of the label helps us most.<input type="file" accept="image/*" multiple class="sr" id="photos"></label>
+            <span class="field__hint" id="photo-count"></span>
+          </div>
+          <div class="field"><span class="field__label">Was the product given to a patient? <i>*</i></span>
+            <div class="segmented" data-required id="given"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
+          <div class="field" id="harm-q" hidden><span class="field__label">Was anyone harmed? <i>*</i></span>
+            <div class="segmented" data-required id="harmed"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
+          <div class="notice notice--warning" id="harm-note" hidden><svg width="20" height="20" style="flex:none"><use href="#i-alert"/></svg><div><b>Please also tell us about the side effect.</b>After sending this complaint, <a class="link" href="drug-safety.html#report">report the side effect</a> so our safety team can follow up.</div></div>
+        </div>
+
+        <div class="flow__step" data-step="3" hidden style="display:grid;gap:22px">
+          <h2 class="t-h3">How can we contact you?</h2>
+          <div class="two">
+            <label class="field"><span class="field__label">Name <i>*</i></span><input class="input" required autocomplete="name" data-err="Enter your name."></label>
+            <label class="field"><span class="field__label">Phone or email <i>*</i></span><input class="input" required autocomplete="email" data-err="Enter a phone number or email address."></label>
+          </div>
+          <label class="field"><span class="field__label">Hospital, pharmacy or organisation</span><input class="input" autocomplete="organization"></label>
+          <div class="field"><span class="field__label">Do you still have the product?</span>
+            <div class="segmented"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="false">No</button></div><span class="field__hint">If yes, please keep it. We may ask to collect it.</span></div>
+          <label class="check"><input type="checkbox" required data-err="Please agree so we can look into your complaint.">I agree that LAUGFS Life Sciences may use these details to investigate this complaint.</label>
+        </div>
+
+        <div class="flow__actions" id="actions">
+          <button type="button" class="btn btn--ghost" id="back" hidden><span class="btn__icon"><svg><use href="#arrow-l"/></svg><svg><use href="#arrow-l"/></svg></span><span class="btn__label">Back</span></button>
+          <span></span>
+          <button type="button" class="btn btn--primary" id="next"><span class="btn__label">Continue</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></button>
+        </div>
+
+        <div class="success" id="done" hidden tabindex="-1">
+          <svg width="40" height="40" style="color:var(--c-green-deep)"><use href="#i-check"/></svg>
+          <h2 class="t-h3">Thank you. We have received your complaint.</h2>
+          <div class="ref"><span class="t-label">Your reference</span><b id="ref">PTC-0000</b></div>
+          <p class="t-small" style="max-width:46ch">Please quote this reference if you contact us. Our Quality team will reply within 2 working days. <span class="tbc">TBC</span> Prototype only: nothing was sent.</p>
+          <a class="btn btn--secondary" href="index.html"><span class="btn__label">Back to home</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2 class="t-h1">How we handle complaints.</h2><p class="t-lead">Every complaint is investigated by our Quality Assurance team, independently of Production.</p></div>
+    <div class="rule-grid reveal" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+      <div class="feature" style="min-height:0;background:#fff"><span class="t-label">01</span><h3 class="t-h4">Logged</h3><p class="t-small">You get a PTC reference straight away.</p></div>
+      <div class="feature" style="min-height:0;background:#fff"><span class="t-label">02</span><h3 class="t-h4">Investigated</h3><p class="t-small">We check batch records, retained samples and, if possible, the product itself.</p></div>
+      <div class="feature" style="min-height:0;background:#fff"><span class="t-label">03</span><h3 class="t-h4">Corrected</h3><p class="t-small">We fix the root cause through corrective and preventive action.</p></div>
+      <div class="feature" style="min-height:0;background:#fff"><span class="t-label">04</span><h3 class="t-h4">Answered</h3><p class="t-small">We tell you what we found and what we did.</p></div>
+    </div>
+    <div class="split" style="margin-top:var(--s-7,64px);align-items:start">
+      <div class="reveal"><h3 class="t-label" style="margin-bottom:12px">Complaint categories</h3><ul class="mission"><li>Container: leaks, seal or port defects</li><li>Labelling: missing, wrong or unreadable</li><li>Solution: particles, cloudiness, colour</li><li>Suspected counterfeit</li></ul></div>
+      <div class="side-card reveal" style="background:#fff"><span class="t-label">Prefer to call?</span><p class="t-h4" style="margin:0">Complaints hotline</p><div class="kv"><div><span>Phone</span>+94 [number] <span class="tbc">TBC</span></div><div><span>Email</span>quality@laugfslifesciences.lk <span class="tbc">TBC</span></div><div><span>Hours</span>Mon–Fri, 8.30am–5.00pm <span class="tbc">TBC</span></div></div></div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="assets/js/site.js"></script>
+<script>
+{
+  const form = document.getElementById('ptc'), steps = [...form.querySelectorAll('.flow__step')], marks = [...document.querySelectorAll('.stepper__step')];
+  const back = document.getElementById('back'), next = document.getElementById('next'), status = document.getElementById('step-status');
+  let i = 0;
+  const label = next.querySelector('.btn__label');
+  function show(n) {
+    i = n; steps.forEach((s, k) => s.hidden = k !== n);
+    marks.forEach((m, k) => { m.classList.toggle('is-done', k < n); m.classList.toggle('is-current', k === n); });
+    back.hidden = n === 0; label.textContent = n === steps.length - 1 ? 'Send complaint' : 'Continue';
+    status.textContent = `Step ${n + 1} of ${steps.length}`;
+    const h = steps[n].querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true });
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  next.addEventListener('click', () => {
+    if (!LS.validate(steps[i])) return;
+    if (i < steps.length - 1) return show(i + 1);
+    steps.forEach(s => s.hidden = true); document.getElementById('actions').hidden = true;
+    marks.forEach(m => { m.classList.add('is-done'); m.classList.remove('is-current'); }); status.textContent = 'Complaint sent';
+    document.getElementById('ref').textContent = 'PTC-' + String(Math.floor(1000 + Math.random() * 9000));
+    const d = document.getElementById('done'); d.hidden = false; d.focus();
+  });
+  back.addEventListener('click', () => show(i - 1));
+  const given = document.getElementById('given'), harmed = document.getElementById('harmed');
+  given.addEventListener('change', () => { document.getElementById('harm-q').hidden = given.dataset.value !== 'yes'; harmed.dispatchEvent(new Event('change')); });
+  harmed.addEventListener('change', () => { document.getElementById('harm-note').hidden = !(given.dataset.value === 'yes' && harmed.dataset.value === 'yes'); });
+  document.getElementById('photos').addEventListener('change', e => { const n = Math.min(e.target.files.length, 5); document.getElementById('photo-count').textContent = n ? `${n} photo${n > 1 ? 's' : ''} added${e.target.files.length > 5 ? ' (only the first 5 will be sent)' : ''}` : ''; });
+}
+</script>
+</body>
+</html>

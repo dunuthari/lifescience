@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product | LAUGFS Life Sciences</title>
+<meta name="description" content="Product information, composition, storage, safety information and downloads for LAUGFS Life Sciences IV solutions.">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="product">
+<main id="main">
+<section class="page-hero" style="border-bottom:0">
+  <div class="wrap" style="padding-top:40px"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="products.html">Products</a><span>/</span><span aria-current="page"><span id="crumb-name">Product</span></span></nav></div>
+</section>
+
+<section class="section--s" style="padding-top:28px">
+  <div class="wrap pdp" id="pdp"></div>
+</section>
+
+<section class="section--s">
+  <div class="wrap">
+    <div class="tabs" role="tablist" data-tabs aria-label="Product information">
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Description</button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Composition</button>
+      <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Indications</button>
+      <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Storage</button>
+      <button role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">Safety information</button>
+      <button role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1">Downloads</button>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="p1" aria-labelledby="t1"></div>
+    <div class="tabpanel" role="tabpanel" id="p2" aria-labelledby="t2" hidden></div>
+    <div class="tabpanel" role="tabpanel" id="p3" aria-labelledby="t3" hidden></div>
+    <div class="tabpanel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><div class="prose"><p>Store according to the conditions printed on the label and package insert. <span class="tbc">Storage conditions</span></p><p>Before use, check the label, expiry date and container integrity, and that the solution is clear and free from particles. Do not use the product if you find any problem.</p></div></div>
+    <div class="tabpanel" role="tabpanel" id="p5" aria-labelledby="t5" hidden></div>
+    <div class="tabpanel" role="tabpanel" id="p6" aria-labelledby="t6" hidden>
+      <div class="doc-row"><span class="ico"><svg width="22" height="22"><use href="#i-doc"/></svg></span><div><b>Package insert (PDF)</b><span class="t-small">Patient information leaflet · English</span></div><span class="tbc">Awaiting approval</span><a class="btn btn--ghost btn--sm" href="#"><span class="btn__label">Download</span><span class="btn__icon"><svg><use href="#arrow-dl"/></svg><svg><use href="#arrow-dl"/></svg></span></a></div>
+      <div class="doc-row"><span class="ico"><svg width="22" height="22"><use href="#i-doc"/></svg></span><div><b>Product brochure (PDF)</b><span class="t-small">Specifications and pack sizes</span></div><span class="tbc">Awaiting approval</span><a class="btn btn--ghost btn--sm" href="#"><span class="btn__label">Download</span><span class="btn__icon"><svg><use href="#arrow-dl"/></svg><svg><use href="#arrow-dl"/></svg></span></a></div>
+      <div class="doc-row"><span class="ico"><svg width="22" height="22"><use href="#i-doc"/></svg></span><div><b>Safety data sheet (PDF)</b><span class="t-small">For handling and storage</span></div><span class="tbc">Awaiting approval</span><a class="btn btn--ghost btn--sm" href="#"><span class="btn__label">Download</span><span class="btn__icon"><svg><use href="#arrow-dl"/></svg><svg><use href="#arrow-dl"/></svg></span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section--s">
+  <div class="wrap cards-3" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <a class="side-card" href="drug-safety.html#report" style="text-decoration:none"><span class="t-label">Drug safety</span><h3 class="t-h4">Had a side effect after using this product?</h3><span class="link-arrow">Report a side effect <svg width="16" height="16"><use href="#arrow"/></svg></span></a>
+    <a class="side-card" href="report-complaint.html" style="text-decoration:none"><span class="t-label">Product quality</span><h3 class="t-h4">Problem with a pack, label or leak?</h3><span class="link-arrow">Report a product complaint <svg width="16" height="16"><use href="#arrow"/></svg></span></a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap"><h2 class="t-h2" style="margin-bottom:24px">Related products</h2><div class="cards-4" id="related"></div></div>
+</section>
+</main>
+<script src="assets/js/site.js"></script>
+<script>
+{
+  const P = window.PRODUCTS, { esc, btn } = window.LS;
+  let hcpOk = false; try { hcpOk = sessionStorage.getItem('hcp') === '1'; } catch (e) {}
+  const gate = body => hcpOk ? body : `<div class="hcp-gate"><span class="t-label">For healthcare professionals</span><p class="t-h4" style="margin:0">This information is intended for healthcare professionals in Sri Lanka.</p><p class="t-small">Please confirm that you are a doctor, pharmacist, nurse or other healthcare professional.</p><div><button class="btn btn--primary btn--sm" data-hcp><span class="btn__label">I am a healthcare professional</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></button></div></div>`;
+  function render() {
+    const id = location.hash.slice(1); const p = P.find(x => x.id === id) || P[0];
+    document.title = p.short + ' | LAUGFS Life Sciences';
+    document.getElementById('crumb-name').textContent = p.short;
+    document.getElementById('pdp').innerHTML = `
+      <div class="media"><svg class="art" aria-hidden="true"><use href="#art-bag"/></svg><span class="media__cap">Photo · Pack shot</span></div>
+      <div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag">${esc(p.cat)}</span>${p.confirmed ? '<span class="tag tag--blue tag--dot">NMRA · Registration ongoing</span>' : '<span class="tbc" style="margin:0">Pipeline · TBC</span>'}</div>
+        <h1 class="t-h1" style="font-size:clamp(2rem,1.5rem + 2vw,3.25rem);margin:16px 0">${esc(p.name)}</h1>
+        <p class="t-lead">${esc(p.desc)}</p>
+        <dl class="spec" style="margin-top:28px"><div><dt>Pack sizes</dt><dd>${p.packs.join(' ml · ')} ml</dd></div><div><dt>Container</dt><dd>Non-PVC PP bag · Eurocap two-port closure</dd></div><div><dt>Category</dt><dd>${esc(p.cat)} · Large volume parenteral</dd></div><div><dt>Shelf life</dt><dd>As printed on label <span class="tbc">TBC</span></dd></div></dl>
+        <div class="pdp__cta">${btn('Send a supply enquiry', 'contact.html')}${btn('Package insert', '#', 'btn--ghost', 'arrow-dl')}</div></div>`;
+    document.getElementById('p1').innerHTML = `<div class="prose"><p>${esc(p.desc)}</p><p>Manufactured at our WHO-cGMP facility in Koggala using Form-Fill-Seal technology, in a non-PVC polypropylene bag with a two-port Eurocap closure.</p></div>`;
+    document.getElementById('p2').innerHTML = p.comp ? `<table class="table" style="max-width:760px"><thead><tr><th>Component</th><th>Amount</th></tr></thead><tbody>${p.comp.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table><p class="t-small" style="margin-top:12px">Confirm against the approved package insert before publishing.</p>` : '<p class="t-small">Composition to be confirmed. <span class="tbc">TBC</span></p>';
+    document.getElementById('p3').innerHTML = gate(`<div class="prose"><p>${esc(p.ind || 'Indications to be confirmed.')}</p></div>`);
+    document.getElementById('p5').innerHTML = gate(`<div class="prose"><p>Refer to the approved package insert for contraindications, warnings, precautions, interactions and undesirable effects.</p><p>Report any suspected side effect to our pharmacovigilance team or directly to the NMRA.</p></div>`);
+    document.querySelectorAll('[data-hcp]').forEach(b => b.addEventListener('click', () => { hcpOk = true; try { sessionStorage.setItem('hcp', '1'); } catch (e) {} render(); }));
+    document.getElementById('related').innerHTML = P.filter(x => x.id !== p.id).sort((a, b) => (b.cat === p.cat) - (a.cat === p.cat)).slice(0, 4).map(x => `<a class="card" href="product.html#${x.id}"><div class="card__media" style="aspect-ratio:16/10"><div class="card__art"><svg width="60" height="60"><use href="#art-bag"/></svg></div></div><div class="card__body"><span class="tag" style="align-self:flex-start">${esc(x.cat)}</span><h3 class="t-h4" style="margin:0;font-size:16px">${esc(x.short)}</h3></div></a>`).join('');
+  }
+  window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); }); render();
+}
+</script>
+</body>
+</html>

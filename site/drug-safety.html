@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drug Safety &amp; Pharmacovigilance | LAUGFS Life Sciences</title>
+<meta name="description" content="Report a suspected side effect (adverse drug reaction) to a LAUGFS Life Sciences product, and find product safety information.">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="drug-safety">
+<main id="main">
+<div class="banner-urgent" role="note"><svg width="20" height="20" style="flex:none"><use href="#i-alert"/></svg><span><b>In a medical emergency, call 1990 (Suwa Seriya ambulance) or go to the nearest hospital.</b> This form is not monitored around the clock.</span></div>
+
+<section class="page-hero">
+  <div class="hero__bar"></div>
+  <div class="wrap page-hero__in">
+    <div><nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Drug safety</span></nav><span class="eyebrow">Drug safety &amp; pharmacovigilance</span><h1 class="t-h1" style="margin-top:16px">Report a side effect.</h1></div>
+    <div><p class="t-lead">If you think one of our products has caused a side effect, please tell us, even if you are not sure. Every report helps us keep patients safe.</p><div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn--primary" href="#report"><span class="btn__label">Start a report</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a><a class="btn btn--secondary" href="#safety-info"><span class="btn__label">Safety information</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a></div></div>
+  </div>
+</section>
+
+<section class="section" id="report">
+  <div class="wrap split split--top">
+    <div class="reveal">
+      <span class="eyebrow">Adverse drug reaction report</span><h2 class="t-h1" style="margin:16px 0 20px">Tell us what happened.</h2>
+      <p class="t-small" style="margin-bottom:24px">It takes about 5 minutes. Fields marked <b style="color:var(--c-error)">*</b> are required. You can send a report with only the details you have.</p>
+      <h3 class="t-label" style="margin-bottom:12px">What to report</h3>
+      <ul class="mission" style="margin-bottom:28px"><li>Any unexpected or unwanted reaction</li><li>A product that did not work as expected</li><li>Use in pregnancy or breastfeeding</li><li>Overdose, misuse or a medication error</li></ul>
+      <h3 class="t-label" style="margin-bottom:12px">Other ways to report</h3>
+      <div class="kv side-card">
+        <div><span>Safety hotline</span>+94 [number] <span class="tbc">TBC</span></div>
+        <div><span>Email</span>pv@laugfslifesciences.lk <span class="tbc">TBC</span></div>
+        <div><span>Paper form</span><a class="link" href="downloads.html#regulatory">Download the ADR form (PDF)</a></div>
+        <div><span>Report to the regulator</span><a class="link" href="https://www.nmra.gov.lk">NMRA adverse reaction reporting</a></div>
+      </div>
+    </div>
+
+    <form class="flow__card reveal" data-demo novalidate aria-label="Side effect report">
+      <fieldset data-hide-on-ok style="border:0;padding:0;margin:0;display:grid;gap:22px">
+        <div class="field"><span class="field__label">I am a <i>*</i></span>
+          <div class="who" data-choices role="radiogroup" aria-label="I am a">
+            <label class="choice"><input type="radio" name="who" value="hcp" required data-err="Tell us who is reporting."><svg width="22" height="22"><use href="#i-user"/></svg>Healthcare professional</label>
+            <label class="choice"><input type="radio" name="who" value="patient"><svg width="22" height="22"><use href="#i-user"/></svg>Patient or carer</label>
+            <label class="choice"><input type="radio" name="who" value="dist"><svg width="22" height="22"><use href="#i-truck"/></svg>Distributor</label>
+          </div>
+        </div>
+        <h3 class="t-h4" style="margin:8px 0 0">About the patient</h3>
+        <div class="two">
+          <label class="field"><span class="field__label">Initials</span><input class="input" name="initials" maxlength="4"><span class="field__hint">Not the full name</span></label>
+          <label class="field"><span class="field__label">Age</span><input class="input" name="age" inputmode="numeric"></label>
+        </div>
+        <div class="field"><span class="field__label">Sex</span><div class="segmented" role="group" aria-label="Sex"><button type="button" data-v="f" aria-pressed="false">Female</button><button type="button" data-v="m" aria-pressed="false">Male</button><button type="button" data-v="u" aria-pressed="false">Prefer not to say</button></div></div>
+        <h3 class="t-h4" style="margin:8px 0 0">About the product</h3>
+        <div class="two">
+          <label class="field"><span class="field__label">Product <i>*</i></span><select class="select" required data-err="Choose the product."><option value="">Choose a product</option><option>Sodium Chloride 0.9% w/v</option><option>Glucose 5% w/v</option><option>Not sure</option></select></label>
+          <label class="field"><span class="field__label">Batch number</span><input class="input" name="batch"><span class="field__hint">Printed on the bag label</span></label>
+        </div>
+        <h3 class="t-h4" style="margin:8px 0 0">What happened</h3>
+        <label class="field"><span class="field__label">Describe the side effect <i>*</i></span><textarea class="textarea" required data-err="Describe what happened."></textarea></label>
+        <div class="two">
+          <label class="field"><span class="field__label">When did it start?</span><input class="input" type="date"></label>
+          <label class="field"><span class="field__label">Outcome</span><select class="select"><option>Recovered</option><option>Recovering</option><option>Not yet recovered</option><option>Unknown</option></select></label>
+        </div>
+        <h3 class="t-h4" style="margin:8px 0 0">How we can contact you</h3>
+        <div class="two">
+          <label class="field"><span class="field__label">Your name <i>*</i></span><input class="input" required autocomplete="name" data-err="Enter your name."></label>
+          <label class="field"><span class="field__label">Email <i>*</i></span><input class="input" type="email" required autocomplete="email" data-err="Enter an email address, e.g. name@hospital.lk"></label>
+        </div>
+        <label class="check"><input type="checkbox" required data-err="Please agree so we can process your report.">I agree that LAUGFS Life Sciences may use these details to assess this report and share it, without my name, with the NMRA.</label>
+        <div><button class="btn btn--primary" type="submit"><span class="btn__label">Send report</span><span class="btn__icon"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></button></div>
+      </fieldset>
+      <div class="success" data-ok hidden tabindex="-1">
+        <svg width="40" height="40" style="color:var(--c-green-deep)"><use href="#i-check"/></svg>
+        <h3 class="t-h3">Thank you. Your report has been received.</h3>
+        <p class="t-small" style="max-width:44ch">Our pharmacovigilance team will review it. If we need more information, we will contact you. Prototype only: nothing was sent.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2 class="t-h1">What happens next.</h2><p class="t-lead">Every report is handled by a trained pharmacovigilance team, in line with NMRA requirements.</p></div>
+    <div class="rule-grid reveal" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+      <div class="feature" style="min-height:0;background:#fff"><span class="t-label">01</span><h3 class="t-h4">We receive it</h3><p class="t-small">Your report is logged and given a reference.</p></div>
+      <div class="feature" style="min-height:0;background:#fff"><span class="t-label">02</span><h3 class="t-h4">We assess it</h3><p class="t-small">A safety specialist reviews the details and may contact you.</p></div>
+      <div class="feature" style="min-height:0;background:#fff"><span class="t-label">03</span><h3 class="t-h4">We tell the regulator</h3><p class="t-small">Reports are shared with the NMRA within the required time.</p></div>
+      <div class="feature" style="min-height:0;background:#fff"><span class="t-label">04</span><h3 class="t-h4">We act on it</h3><p class="t-small">Patterns across reports can lead to label updates or other action.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split split--top">
+    <div class="reveal"><span class="eyebrow">Your privacy</span><h2 class="t-h2" style="margin:16px 0 16px">Your details are protected.</h2></div>
+    <div class="prose reveal"><p>We only use your details to assess this report and to contact you about it. Reports shared with the regulator do not include your name. We handle all personal data under Sri Lanka’s Personal Data Protection Act No. 9 of 2022. <a class="link" href="#">Privacy policy</a> <span class="tbc">TBC</span></p></div>
+  </div>
+</section>
+
+<section class="section section--surface" id="safety-info">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">Safety information</span><h2 class="t-h1" style="margin-top:16px">Product safety updates.</h2></div><p class="t-lead">Safety alerts, risk information and updates for our products are published here.</p></div>
+    <div class="cards-3">
+      <div class="side-card reveal" style="background:#fff"><span class="t-label">Safety alerts</span><p style="margin:0;color:var(--c-ink)">There are no safety alerts for our products.</p></div>
+      <div class="side-card reveal" style="background:#fff"><span class="t-label">Risk information</span><p style="margin:0;color:var(--c-ink)">Refer to the approved package insert for each product.</p><a class="link-arrow" href="downloads.html#product">Package inserts <svg width="16" height="16"><use href="#arrow"/></svg></a></div>
+      <div class="side-card reveal" style="background:#fff"><span class="t-label">Recall notices</span><p style="margin:0;color:var(--c-ink)">There are no product recalls.</p><a class="link-arrow" href="downloads.html#notices">All notices <svg width="16" height="16"><use href="#arrow"/></svg></a></div>
+    </div>
+    <p class="t-small" style="margin-top:24px">Problem with a pack, label or leak rather than a side effect? <a class="link" href="report-complaint.html">Report a product complaint</a>.</p>
+  </div>
+</section>
+</main>
+<script src="assets/js/site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+title: Products
+desc: Intravenous solutions from LAUGFS Life Sciences: saline, dextrose, electrolytes, Ringer Lactate and critical care LVP products in non-PVC PP bags.
+page: products
+
+<section class="page-hero">
+  <div class="hero__bar"></div>
+  <div class="wrap page-hero__in">
+    <div>[[crumb Home|index.html;Products]]<span class="eyebrow">Intravenous (IV) solutions</span><h1 class="t-h1" style="margin-top:16px">Product portfolio</h1></div>
+    <p class="t-lead">A focused range of IV solutions to restore fluids, correct electrolyte imbalances and deliver essential nutrients. Made under WHO-cGMP conditions in modern, sterile packaging.</p>
+  </div>
+</section>
+
+<section class="section" id="search">
+  <div class="wrap">
+    <div class="notice notice--warning" style="margin-bottom:32px"><svg width="20" height="20" style="flex:none"><use href="#i-alert"/></svg><div><b>Review build</b>Two products are confirmed. The others are an illustrative pipeline list showing how 20+ products will display. Replace them with the approved portfolio before launch.</div></div>
+    <div class="catalog">
+      <aside class="filters" aria-label="Filter products">
+        <fieldset><legend>Product type</legend><div id="f-cat" style="display:grid;gap:10px"></div></fieldset>
+        <fieldset><legend>Pack size</legend><div id="f-pack" style="display:grid;gap:10px"></div></fieldset>
+        <fieldset><legend>Status</legend><label class="check"><input type="checkbox" id="f-conf">Confirmed products only</label></fieldset>
+        <button class="link" id="f-clear" style="border:0;background:none;padding:0;justify-self:start;cursor:pointer;font:inherit;font-weight:600">Clear filters</button>
+      </aside>
+      <div>
+        <div class="search"><svg width="20" height="20"><use href="#i-search"/></svg><label class="sr" for="q">Search products</label><input class="input" id="q" type="search" placeholder="Search by product name or ingredient" autocomplete="off"></div>
+        <div class="result-bar" style="margin-top:20px"><span class="t-small" id="count" aria-live="polite"></span><span class="t-label">All products in non-PVC PP bags</span></div>
+        <div class="grid-products" id="grid"></div>
+        <div class="empty" id="empty" hidden><p class="t-h4">No products match your search.</p><p class="t-small">Try another name or ingredient, or clear the filters.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-band" style="grid-template-columns:minmax(0,1fr) auto;align-items:center">
+  <div style="padding:40px var(--margin)"><h2 class="t-h2">Can’t find what you need?</h2><p class="t-small" style="margin-top:8px">Ask about availability, pack sizes, tenders or distribution.</p></div>
+  <div style="padding:40px var(--margin)">[[btn Send a supply enquiry|contact.html]]</div>
+</section>
+<!--scripts-->
+<script>
+{
+  const P = window.PRODUCTS, { esc } = window.LS;
+  const cats = [...new Set(P.map(p => p.cat))], packs = [...new Set(P.flatMap(p => p.packs))].sort((a, b) => a - b);
+  const fc = document.getElementById('f-cat'), fp = document.getElementById('f-pack');
+  fc.innerHTML = cats.map(c => `<label class="check"><input type="checkbox" name="cat" value="${esc(c)}">${esc(c)} <span class="t-small">(${P.filter(p => p.cat === c).length})</span></label>`).join('');
+  fp.innerHTML = packs.map(s => `<label class="check"><input type="checkbox" name="pack" value="${s}">${s} ml</label>`).join('');
+  const q = document.getElementById('q'), grid = document.getElementById('grid'), empty = document.getElementById('empty'), count = document.getElementById('count'), conf = document.getElementById('f-conf');
+  const card = p => `<a class="card" href="product.html#${p.id}"><div class="card__media"><div class="card__art"><svg width="84" height="84"><use href="#art-bag"/></svg></div></div>
+    <div class="card__body"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">${esc(p.cat)}</span>${p.confirmed ? '' : '<span class="tbc" style="margin:0">Pipeline · TBC</span>'}</div>
+    <h3 class="t-h4" style="margin:0">${esc(p.name)}</h3><p class="t-small">${esc(p.desc)}</p>
+    <div class="card__foot"><span class="t-label">${p.packs.join(' · ')} ml</span><svg width="16" height="16"><use href="#arrow"/></svg></div></div></a>`;
+  function render() {
+    const term = q.value.trim().toLowerCase();
+    const sc = [...fc.querySelectorAll('input:checked')].map(i => i.value), sp = [...fp.querySelectorAll('input:checked')].map(i => +i.value);
+    const list = P.filter(p => (!term || (p.name + ' ' + p.short + ' ' + p.cat + ' ' + (p.comp || []).flat().join(' ')).toLowerCase().includes(term))
+      && (!sc.length || sc.includes(p.cat)) && (!sp.length || p.packs.some(s => sp.includes(s))) && (!conf.checked || p.confirmed));
+    grid.innerHTML = list.map(card).join('');
+    empty.hidden = list.length > 0;
+    count.textContent = `Showing ${list.length} of ${P.length} products`;
+  }
+  [q, conf].forEach(el => el.addEventListener('input', render));
+  [fc, fp].forEach(el => el.addEventListener('change', render));
+  document.getElementById('f-clear').addEventListener('click', () => { document.querySelectorAll('.filters input').forEach(i => i.checked = false); q.value = ''; render(); });
+  const fromHash = () => { const m = decodeURIComponent(location.hash).match(/cat=(.+)/); if (m) { fc.querySelectorAll('input').forEach(i => i.checked = i.value === m[1]); } render(); };
+  window.addEventListener('hashchange', fromHash); fromHash();
+}
+</script>
